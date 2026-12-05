@@ -1,4 +1,5 @@
 import { audio } from '../audio';
+import { useNav } from '../state/nav';
 import { EVENTS, type AnimKind } from './events';
 import * as layer from './layer';
 import { isReducedMotion } from './reducedMotion';
@@ -37,8 +38,19 @@ function draw(kind: AnimKind, p: FxPayload, reduced: boolean): void {
     ]);
 }
 
+// A mode's in-screen party (e.g. "Kiki is full!") is followed by the reward screen's; one party per session.
+let partyDone = false;
+useNav.subscribe((s) => {
+  if (s.route.name === 'play') partyDone = false;
+});
+
 export const fx: Fx = {
   emit(event: GameEvent, payload: FxPayload = {}) {
+    if (event === 'newPrompt') partyDone = false;
+    if (event === 'sessionEnd') {
+      if (partyDone) return;
+      partyDone = true;
+    }
     const spec = EVENTS[event];
     if (!audio.isUnlocked()) void audio.unlock().catch(() => {});
     try {

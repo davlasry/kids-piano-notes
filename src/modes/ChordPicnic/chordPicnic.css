@@ -1,0 +1,14 @@
+/* JPicnic board keyframes (kp-* → picnic-*). */
+@keyframes picnic-drop{0%{transform:translateY(-120px) scale(.8,1.1);opacity:0}55%{transform:translateY(8px) scale(1.25,.75);opacity:1}75%{transform:translateY(-6px) scale(.92,1.08)}100%{transform:translateY(0) scale(1)}}
+@keyframes picnic-party{0%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(0) scale(1.15,.85)}45%{transform:translateY(-22px) scale(.92,1.1)}75%{transform:translateY(0) scale(1.1,.9)}}
+@keyframes picnic-heart{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1;transform:translateY(-10px) scale(1)}100%{transform:translateY(-120px) scale(.8) rotate(12deg);opacity:0}}
+@keyframes picnic-march{0%{transform:translateX(-40px)}100%{transform:translateX(400px)}}
+@keyframes picnic-step{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes picnic-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes picnic-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.97)}}
+/* Answer cards (levels 2–3, not on the board): the sun's rays turn slowly, rain drops fall. */
+@keyframes picnic-rays{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes picnic-rain{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+
+.picnic-card { touch-action: manipulation; outline: none; }
+.picnic-card:focus-visible { outline: 3px solid #FF8A3D; outline-offset: 2px; }
