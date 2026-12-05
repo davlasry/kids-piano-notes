@@ -1,0 +1,10 @@
+/* JEcho board keyframes, prefixed echo- (boards reuse kp-* names with different curves). */
+@keyframes echo-pop{0%{transform:scale(.3);opacity:0}55%{transform:scale(1.18);opacity:1}75%{transform:scale(.94)}100%{transform:scale(1);opacity:1}}
+@keyframes echo-wobble{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-7px) rotate(-4deg)}30%{transform:translateX(6px) rotate(3deg)}45%{transform:translateX(-5px) rotate(-2deg)}60%{transform:translateX(3px) rotate(1deg)}}
+@keyframes echo-sing{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:translateY(0) rotate(3deg)}}
+@keyframes echo-dance{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-10deg) translateY(-10px)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(10deg) translateY(-10px)}}
+@keyframes echo-float{0%{transform:translate(0,0) rotate(-8deg);opacity:0}15%{opacity:1}100%{transform:translate(40px,-80px) rotate(14deg);opacity:0}}
+@keyframes echo-wait{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes echo-fly{0%{transform:translateY(0) scale(.4);opacity:1}100%{transform:translateY(-50px) scale(1) rotate(140deg);opacity:0}}
+@keyframes echo-glow{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
+@keyframes echo-fade{0%{opacity:0}100%{opacity:1}}
