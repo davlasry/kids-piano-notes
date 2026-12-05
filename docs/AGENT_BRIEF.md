@@ -42,3 +42,4 @@ You are one of several implementors working IN PARALLEL in the same checkout. Or
 - `src/core`: levels.ts (LEVELS, getLevel, keyLabels), rounds.ts (makeRounds, judge, nextExpected, promptPitches), scoring.ts (starsForMisses, shouldHint), journey.ts (JOURNEY, MODE_INFO, currentStop, isStopUnlocked…), songs, chords, stickers.
 - `src/state/store.ts`: `useGameStore` { settings, progress, actions: { recordSession({mode, level, misses}) → SessionResult, setNotation, setSetting, markUnlockCelebrated, resetProgress } }. Nav: `useNav().go(route)`.
 - Mode screen ends a session with: `const result = actions.recordSession(...)` then `go({ name: 'reward', result })`. Back button → `go({ name: 'map' })`.
+- E2E: write `tests/e2e/<area>.spec.ts`; run against YOUR dev server: `PW_BASE_URL=http://localhost:<port> npx playwright test tests/e2e/<area>.spec.ts`.
