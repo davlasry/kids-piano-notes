@@ -53,7 +53,7 @@ function tap(pitch: string) {
 describe('EchoScreen', () => {
   it('plays a full level-0 session and lands on the reward screen', () => {
     render(<EchoScreen level={0} />);
-    expect(title()).toBe('Ella will sing 1 note');
+    expect(title()).toBe('Kiki will sing 1 note');
     fireEvent.click(screen.getByRole('button', { name: 'Listen' }));
     for (let round = 0; round < 5; round++) {
       if (round > 0) tick(600);

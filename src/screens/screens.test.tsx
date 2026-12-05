@@ -35,7 +35,7 @@ describe('StickerBookScreen', () => {
     render(<StickerBookScreen />);
     expect(screen.getByTestId('sticker-count').textContent).toBe('2 of 24');
     expect(document.querySelectorAll('[data-sticker="empty"]')).toHaveLength(22);
-    expect(screen.getByText(/more stars? to open the/).textContent).toMatch(/2 more stars to open the Echo/);
+    expect(screen.getByText(/more stars? to open the/).textContent).toMatch(/2 more stars to open the Parrot echo/);
   });
 });
 

@@ -25,12 +25,12 @@ describe('slotView', () => {
 
 describe('labels', () => {
   it('follows the board copy', () => {
-    expect(echoTitle(base, 'Ella')).toBe('Ella will sing 3 notes');
-    expect(echoTitle({ ...base, seq: ['C4'] }, 'Ella')).toBe('Ella will sing 1 note');
-    expect(echoTitle({ ...base, sung: true, singing: 0 }, 'Ella')).toBe('Listen…');
-    expect(echoTitle({ ...base, sung: true, cue: true }, 'Ella')).toBe('Listen…');
-    expect(echoTitle({ ...base, sung: true }, 'Ella')).toBe('Your turn!');
-    expect(echoTitle({ ...base, sung: true, won: true }, 'Ella')).toBe('Perfect echo!');
+    expect(echoTitle(base, 'Kiki')).toBe('Kiki will sing 3 notes');
+    expect(echoTitle({ ...base, seq: ['C4'] }, 'Kiki')).toBe('Kiki will sing 1 note');
+    expect(echoTitle({ ...base, sung: true, singing: 0 }, 'Kiki')).toBe('Listen…');
+    expect(echoTitle({ ...base, sung: true, cue: true }, 'Kiki')).toBe('Listen…');
+    expect(echoTitle({ ...base, sung: true }, 'Kiki')).toBe('Your turn!');
+    expect(echoTitle({ ...base, sung: true, won: true }, 'Kiki')).toBe('Perfect echo!');
     expect([listenLabel(base), listenLabel({ ...base, sung: true }), listenLabel({ ...base, won: true })]).toEqual([
       'Listen',
       'Hear again',

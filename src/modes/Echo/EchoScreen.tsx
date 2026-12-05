@@ -16,8 +16,7 @@ import './echo.css';
 
 const INK = '#1F3B2A';
 const NOTE_GAP = 650;
-// Ella's art is wider than tall; 112 gives her about the visual mass Kiki has in the board's 96×110 box.
-const SINGER_SIZE = 112;
+const SINGER_SIZE = 96;
 const SING_LEAD = 300;
 const WIN_DELAY = 450;
 const NEXT_ROUND_DELAY = 2600;

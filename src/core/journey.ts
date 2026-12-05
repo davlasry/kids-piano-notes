@@ -19,10 +19,10 @@ export interface ModeInfo {
   animalName: string;
 }
 
-// Echo is Ella's "Listen" signpost, following the JMap board (PLAN gave echo to Kiki).
+// JEcho draws Kiki singing, so the game is Kiki's; the map still shows Ella's "Listen" signpost for it (JMap).
 export const MODE_INFO: Record<ModeId, ModeInfo> = {
   findKey: { title: 'Feed Leo', skill: 'Find the key', animal: 'lion', animalName: 'Leo' },
-  echo: { title: 'Echo', skill: 'Listen', animal: 'elephant', animalName: 'Ella' },
+  echo: { title: 'Parrot echo', skill: 'Listen', animal: 'parrot', animalName: 'Kiki' },
   clefs: { title: 'Meet the clefs', skill: 'Clefs', animal: 'parrot', animalName: 'Kiki' },
   readStaff: { title: 'Feed Kiki', skill: 'Read the staff', animal: 'parrot', animalName: 'Kiki' },
   frogBridge: { title: 'Frog bridge', skill: 'Read a melody', animal: 'frog', animalName: 'Frog' },
