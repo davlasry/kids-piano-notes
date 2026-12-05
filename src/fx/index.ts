@@ -1,12 +1,7 @@
-// Stub replaced by the FX agent. Keep exported names and types.
-import type { Fx } from './types';
-
-export const fx: Fx = { emit: () => {} };
-export function useFx(): Fx {
-  return fx;
-}
-/** Mount once at app root: renders pooled bursts, star flights, confetti layer. */
-export function FxLayer() {
-  return null;
-}
+export { fx, useFx } from './emit';
+export { FxLayer } from './FxLayer';
+export { LeafWipe } from './LeafWipe';
+export { useReducedMotion, isReducedMotion, ReduceMotionSync } from './reducedMotion';
+export { EVENTS, type AnimKind, type EventSpec, type Haptic } from './events';
+export * from './tokens';
 export type * from './types';

@@ -1,0 +1,74 @@
+/* Character rig. Keyframes ported from the design boards (kp-* → ch-*). px offsets are scaled by --s
+   (rendered size / art's native size) so a big Kiki jumps as far, relatively, as the board's. */
+
+.ch { position: relative; display: inline-block; flex-shrink: 0; vertical-align: bottom; --s: 1; }
+button.ch { font: inherit; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ch-act, .ch-breathe { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.ch svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ch-part { transform-box: fill-box; }
+
+/* idle breathe (JStaff/FXKit 3s; frog JBridge 2.4s) */
+.ch-breathe { animation: ch-breathe 3s ease-in-out infinite; }
+.ch-frog .ch-breathe { animation: ch-breathe-frog 2.4s ease-in-out infinite; }
+.ch[data-state='sleep'] .ch-breathe { animation-duration: 5s; }
+
+/* blink: duration/delay randomized per instance */
+.ch-blink { transform-box: fill-box; transform-origin: center; animation: ch-blink var(--blink, 4s) var(--blink-delay, 0s) infinite; }
+.ch[data-state='sleep'] .ch-blink { animation: none; transform: scaleY(.08); }
+.ch-look { transition: transform .2s ease; }
+
+/* one-shot body actions (replayed by remounting on pulse) */
+.ch-a-chirp { animation: ch-chirp .5s ease both; }
+.ch-a-hop { animation: ch-arc .5s ease-in-out both; }
+.ch-a-tilt { animation: ch-tilt .5s ease both; }
+/* celebrate loops */
+.ch-a-dance { animation: ch-dance .8s ease-in-out infinite; }
+.ch-a-victory { animation: ch-victory .9s ease-in-out infinite; }
+.ch-a-party { animation: ch-party .6s ease-in-out infinite; }
+
+/* mouths */
+.ch-jaw { transform-box: fill-box; transform-origin: 0% 0%; transition: transform .08s ease; }
+.ch[data-state='talk'] .ch-jaw { animation: ch-jaw-talk .32s ease-in-out infinite; }
+.ch[data-state='eat'] .ch-jaw { animation: ch-jaw-chomp .45s ease both; }
+.ch-mouth { transform-box: fill-box; transform-origin: 50% 0%; }
+.ch[data-state='talk'] .ch-mouth { animation: ch-mouth-talk .32s ease-in-out infinite; }
+.ch[data-state='eat'] .ch-mouth { animation: ch-chomp .45s ease both; }
+/* mouths not drawn on the board art: hidden until the animal talks or eats */
+.ch-mouth-pop { transform-box: fill-box; transform-origin: 50% 0%; transform: scale(0); }
+.ch[data-state='talk'] .ch-mouth-pop { animation: ch-mouth-pop .32s ease-in-out infinite; }
+.ch[data-state='eat'] .ch-mouth-pop { animation: ch-mouth-pop-chomp .45s ease both; }
+
+.ch-wing { transform-box: fill-box; transform-origin: 0% 100%; }
+.ch[data-state='celebrate'] .ch-wing { animation: ch-wing .4s ease-in-out infinite; }
+
+@keyframes ch-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.04, .97); } }
+@keyframes ch-breathe-frog { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.05, .95); } }
+@keyframes ch-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.08); } }
+@keyframes ch-chirp { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(calc(-14px * var(--s))) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } }
+@keyframes ch-tilt { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-12deg); } 70% { transform: rotate(6deg); } }
+@keyframes ch-arc { 0% { transform: translateY(0) scale(1.2, .8); } 15% { transform: translateY(calc(-10px * var(--s))) scale(.9, 1.15); } 50% { transform: translateY(calc(-46px * var(--s))) scale(.95, 1.08) rotate(-8deg); } 85% { transform: translateY(calc(-6px * var(--s))) scale(1, 1); } 92% { transform: translateY(0) scale(1.22, .78); } 100% { transform: translateY(0) scale(1); } }
+@keyframes ch-dance { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-10deg) translateY(calc(-10px * var(--s))); } 50% { transform: rotate(0) translateY(0); } 75% { transform: rotate(10deg) translateY(calc(-10px * var(--s))); } }
+@keyframes ch-victory { 0%, 100% { transform: translateY(0) scale(1); } 10% { transform: translateY(0) scale(1.2, .8); } 45% { transform: translateY(calc(-34px * var(--s))) scale(.9, 1.12) rotate(-12deg); } 80% { transform: translateY(0) scale(1.15, .85); } }
+@keyframes ch-party { 0%, 100% { transform: translateY(0) scale(1); } 15% { transform: translateY(0) scale(1.15, .85); } 45% { transform: translateY(calc(-22px * var(--s))) scale(.92, 1.1); } 75% { transform: translateY(0) scale(1.1, .9); } }
+@keyframes ch-chomp { 0%, 100% { transform: scaleY(1); } 25% { transform: scaleY(.12); } 50% { transform: scaleY(1); } 75% { transform: scaleY(.15); } }
+@keyframes ch-jaw-talk { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(22deg); } }
+@keyframes ch-jaw-chomp { 0%, 50%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(22deg); } }
+@keyframes ch-mouth-talk { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(2); } }
+@keyframes ch-mouth-pop { 0%, 100% { transform: scale(.35); } 50% { transform: scale(1); } }
+@keyframes ch-mouth-pop-chomp { 0%, 50%, 100% { transform: scale(1, .15); } 25%, 75% { transform: scale(1); } }
+@keyframes ch-wing { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes ch-boing { 0% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(0) scale(1.2, .8); } 50% { transform: translateY(-16px) scale(.9, 1.12); } 80% { transform: translateY(0) scale(1.08, .92); } 100% { transform: translateY(0) scale(1); } }
+
+/* critters (JMap, JStaff, JBridge, JPicnic, JTitle) */
+@keyframes ch-flutter { 0% { transform: translate(0, 0); } 25% { transform: translate(80px, -20px); } 50% { transform: translate(150px, 10px); } 75% { transform: translate(70px, 26px); } 100% { transform: translate(0, 0); } }
+@keyframes ch-flutter2 { 0% { transform: translate(0, 0); } 25% { transform: translate(-60px, 30px); } 50% { transform: translate(-120px, -10px); } 75% { transform: translate(-50px, -30px); } 100% { transform: translate(0, 0); } }
+@keyframes ch-flutter-staff { 0% { transform: translate(0, 0); } 25% { transform: translate(70px, -16px); } 50% { transform: translate(140px, 8px); } 75% { transform: translate(70px, 20px); } 100% { transform: translate(0, 0); } }
+@keyframes ch-flap { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.25); } }
+@keyframes ch-flap-y { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.2); } }
+@keyframes ch-flap-rot { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-35deg); } }
+@keyframes ch-glow { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes ch-flyby { 0% { transform: translate(-60px, 0); } 50% { transform: translate(200px, -20px); } 100% { transform: translate(460px, 10px); } }
+@keyframes ch-flyby-kiki { 0% { transform: translate(-120px, 40px) rotate(8deg); } 100% { transform: translate(520px, -30px) rotate(-6deg); } }
+@keyframes ch-march { 0% { transform: translateX(-40px); } 100% { transform: translateX(400px); } }
+@keyframes ch-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes ch-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(2deg); } }

@@ -29,9 +29,14 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,m4a,ogg,mp3}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,m4a,ogg,mp3,json}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/tonejs\.github\.io\/audio\/salamander\/.*\.mp3$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'piano-samples', expiration: { maxEntries: 30 }, cacheableResponse: { statuses: [0, 200] } },
+          },
           {
             urlPattern: ({ url }) => url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com',
             handler: 'CacheFirst',

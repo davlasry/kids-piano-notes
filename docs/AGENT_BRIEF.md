@@ -14,7 +14,7 @@ You are one of several implementors working IN PARALLEL in the same checkout. Or
 
 ## See the reference vs your work
 - Reference server (already running, do not stop it): `http://localhost:5199/<Board>.dc.html` renders a board.
-- Your own dev server: `npx vite --port <your port> --strictPort` (port given in your task). Kill it when done.
+- Your own dev server: `npx vite --port <your port> --strictPort --bypass-lock` (port given in your task). Kill it when done.
 - App deep links: `?route=play&mode=<ModeId>&level=0`, `?route=map`, `?route=title`, `?route=reward`, `?route=stickers`, `?route=settings`.
   Component previews: add `src/dev/pages/<Name>.tsx` (default export) → `?dev=<Name>`.
 - Screenshot: `node scripts/shot.mjs <url> <out.png> [w=390] [h=844] [waitMs=800]` (uses installed Chrome, 2x DPR).
@@ -33,3 +33,12 @@ You are one of several implementors working IN PARALLEL in the same checkout. Or
 - Keyframes: put them in a CSS file in your own folder, prefixed with your area (e.g. `staff-wobble`), because boards define same-named keyframes differently.
 - Touch targets ≥ 48px. No red X / fail states. No reading required to play.
 - Final report: files created, what matches the board, any deviations + why, contract problems, anything unverified.
+
+## Building blocks (Phase A, done — import, don't rebuild)
+- `src/ui` (barrel): Keyboard, Staff (+ staffY, staffNoteX, STAFF_PRESETS), Stage, JungleTop, ScreenHeader, Card, IconButton, CtaButton, PillButton, PillToggle, ProgressDots, SpeechBubble, NoteTag, Chip, StarIcon, icons, `uiAnim` strings. Open `?dev=Kit`. Keyboard: pass `subNotation="hidden"` to get JStaff's empty 2nd label row.
+- `src/characters`: Kiki, Leo, Ella, Momo, Frog, `Character`, `AnimalAvatar`, `ANIMALS`, critters (Butterfly, Firefly, Dragonfly, Ants, LilyPad, KikiFlying). Props: state/lookX/lookY/size/pulse/onClick. Open `?dev=Characters`.
+- `src/fx`: `useFx().emit(event, {pitch, color, at, target, step, animal})` — the ONLY way to play SFX/feedback sounds and particles. Visual-only component motion: `src/fx/tokens.ts` variants + `motionSafe(v, useReducedMotion())`. `LeafWipe`, `ReduceMotionSync`. Open `?dev=FxKit`.
+- `src/audio`: `audio.playNote/playChord/playSequence/voice('say.…'|'note.solfege.C')/music(track)`. Prompts/melodies the kid must hear (Kiki singing, chord preview) call audio directly; feedback goes through fx. Voice ids: public/audio/voice/manifest.json. Never import 'tone' directly.
+- `src/core`: levels.ts (LEVELS, getLevel, keyLabels), rounds.ts (makeRounds, judge, nextExpected, promptPitches), scoring.ts (starsForMisses, shouldHint), journey.ts (JOURNEY, MODE_INFO, currentStop, isStopUnlocked…), songs, chords, stickers.
+- `src/state/store.ts`: `useGameStore` { settings, progress, actions: { recordSession({mode, level, misses}) → SessionResult, setNotation, setSetting, markUnlockCelebrated, resetProgress } }. Nav: `useNav().go(route)`.
+- Mode screen ends a session with: `const result = actions.recordSession(...)` then `go({ name: 'reward', result })`. Back button → `go({ name: 'map' })`.
