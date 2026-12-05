@@ -1,0 +1,83 @@
+:root {
+  --ground: #f4eedc;
+  --paper: #fffdf6;
+  --ink: #1f3b2a;
+  --leaf: #4e9a5e;
+  --cta: #ff8a3d;
+  font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; overscroll-behavior: none; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  gap: 16px;
+}
+
+.stars { display: flex; justify-content: center; gap: 8px; font-size: 32px; }
+.star { color: #d9d0b4; transition: transform 0.3s, color 0.3s; }
+.star.on { color: #ffc83d; transform: scale(1.2) rotate(-8deg); }
+
+.prompt { flex: 1; display: grid; place-items: center; }
+.card {
+  background: var(--paper);
+  border-radius: 28px;
+  padding: 24px 48px;
+  box-shadow: 0 4px 0 #d9d0b4, 0 10px 24px rgb(31 59 42 / 0.12);
+  transform: rotate(-2deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+.solfege { font-size: clamp(64px, 22vw, 140px); font-weight: 900; }
+.letter { font-size: clamp(28px, 9vw, 56px); opacity: 0.7; margin-top: 8px; }
+.again { font-size: 32px; color: var(--paper); background: var(--cta); box-shadow: 0 4px 0 #c9631f; }
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  height: min(42vh, 320px);
+}
+.key {
+  background: var(--paper);
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 4px 0 #d9d0b4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 12px;
+  gap: 4px;
+  min-width: 44px;
+  transition: transform 0.08s;
+}
+.key:active { transform: translateY(3px); box-shadow: 0 1px 0 #d9d0b4; }
+.dot { width: 18px; height: 18px; border-radius: 50%; }
+.label { font-size: 16px; }
+.label.small { font-size: 12px; opacity: 0.6; }
+
+.wobble { animation: wobble 0.4s; }
+@keyframes wobble {
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wobble { animation: none; }
+  .star.on { transform: none; }
+}
