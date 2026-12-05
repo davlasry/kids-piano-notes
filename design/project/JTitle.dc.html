@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Title screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3B2A}a:hover{color:#0F2318}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+@keyframes kp-pop{0%{transform:scale(.3);opacity:0}55%{transform:scale(1.18);opacity:1}75%{transform:scale(.94)}100%{transform:scale(1);opacity:1}}
+@keyframes kp-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes kp-boing{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.2,.8)}50%{transform:translateY(-24px) scale(.9,1.12)}80%{transform:translateY(0) scale(1.1,.9)}100%{transform:translateY(0) scale(1)}}
+@keyframes kp-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes kp-spin{to{transform:rotate(360deg)}}
+@keyframes kp-peek{0%,30%,100%{transform:translateY(90px)}40%,85%{transform:translateY(0)}}
+@keyframes kp-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes kp-flyby{0%{transform:translate(-120px,40px) rotate(8deg)}100%{transform:translate(520px,-30px) rotate(-6deg)}}
+@keyframes kp-flap{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}
+@keyframes kp-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes kp-ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.25,1.6);opacity:0}}
+@keyframes kp-float{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}100%{transform:translateY(-70px) rotate(14deg);opacity:0}}
+@keyframes kp-in{0%{transform:translateY(-40px) rotate(0);opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.amb{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #DFF3D8; font-family: 'Nunito', system-ui, sans-serif; color: #1F3B2A; overflow: hidden; position: relative">
+  <div aria-hidden="true" style="position: absolute; right: 40px; top: 96px; width: 0; height: 0">
+    <div class="amb" style="position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; animation: kp-spin 24s linear infinite">
+      <svg width="140" height="140" viewBox="-70 -70 140 140"><g fill="#FFE9A8"><path d="M-6 -70 H6 L3 -48 H-3 Z"></path><path d="M-6 -70 H6 L3 -48 H-3 Z" transform="rotate(45)"></path><path d="M-6 -70 H6 L3 -48 H-3 Z" transform="rotate(90)"></path><path d="M-6 -70 H6 L3 -48 H-3 Z" transform="rotate(135)"></path><path d="M-6 -70 H6 L3 -48 H-3 Z" transform="rotate(180)"></path><path d="M-6 -70 H6 L3 -48 H-3 Z" transform="rotate(225)"></path><path d="M-6 -70 H6 L3 -48 H-3 Z" transform="rotate(270)"></path><path d="M-6 -70 H6 L3 -48 H-3 Z" transform="rotate(315)"></path></g></svg>
+    </div>
+    <div style="position: absolute; left: -38px; top: -38px; width: 76px; height: 76px; border-radius: 50%; background: #FFD23F; box-shadow: 0 6px 0 rgba(31,59,42,.12)"></div>
+  </div>
+
+  <div class="amb" aria-hidden="true" style="position: absolute; left: 0; top: 70px; animation: kp-flyby 7s linear 1s infinite">
+    <svg width="64" height="50" viewBox="0 0 64 50">
+      <g class="amb" style="transform-origin: 30px 22px; animation: kp-flap .3s ease-in-out infinite"><path d="M30 22 C20 4 6 6 4 14 C14 16 22 20 30 22 Z" fill="#4D96FF"></path></g>
+      <ellipse cx="34" cy="28" rx="18" ry="12" fill="#FF6B6B"></ellipse>
+      <circle cx="46" cy="24" r="4" fill="#FFFDF6"></circle><circle cx="47" cy="24" r="2" fill="#1F3B2A"></circle>
+      <path d="M52 26 L60 28 L52 32 Z" fill="#FF8A3D"></path>
+      <path d="M16 32 L4 40 L18 36 Z" fill="#3DDC84"></path>
+    </svg>
+  </div>
+
+  <svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; inset: 0">
+    <path d="M-20 844 V520 C60 470 140 560 220 510 C300 460 350 520 410 490 V844 Z" fill="#A8DB8F"></path>
+    <path d="M-20 844 V640 C80 600 150 680 240 630 C310 595 360 640 410 625 V844 Z" fill="#6FBF73"></path>
+  </svg>
+  <svg aria-hidden="true" width="390" height="300" viewBox="0 0 390 300" style="position: absolute; left: 0; bottom: 0; overflow: visible">
+    <g class="amb" style="transform-origin: 30px 300px; animation: kp-sway 4.5s ease-in-out infinite">
+      <path d="M30 300 C0 230 10 150 60 110 C80 170 70 240 30 300 Z" fill="#2F6B45"></path>
+    </g>
+    <g class="amb" style="transform-origin: 370px 300px; animation: kp-sway 5.2s ease-in-out -1.5s infinite">
+      <path d="M370 300 C400 220 390 140 340 100 C320 170 330 240 370 300 Z" fill="#2F6B45"></path>
+    </g>
+  </svg>
+
+  <div style="position: absolute; left: 22px; bottom: 236px; width: 120px; height: 100px; overflow: hidden" aria-hidden="true">
+    <div class="amb" style="position: absolute; left: 10px; top: 10px; animation: kp-peek 6s ease-in-out 2s infinite; transform: translateY(90px)">
+      <div style="width: 96px; height: 96px; border-radius: 50%; background: #E08A1E; display: flex; align-items: center; justify-content: center">
+        <div style="width: 70px; height: 70px; border-radius: 50%; background: #FFB547; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+          <div style="display: flex; gap: 16px"><div class="amb" style="width: 9px; height: 9px; border-radius: 50%; background: #1F3B2A; animation: kp-blink 3s infinite"></div><div class="amb" style="width: 9px; height: 9px; border-radius: 50%; background: #1F3B2A; animation: kp-blink 3s infinite"></div></div>
+          <div style="width: 14px; height: 9px; background: #7A2E1A; border-radius: 0 0 8px 8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg aria-hidden="true" width="170" height="80" viewBox="0 0 170 80" style="position: absolute; left: 0; bottom: 200px">
+    <path d="M0 80 C0 40 30 20 55 34 C70 6 110 6 120 34 C140 20 170 36 165 80 Z" fill="#4E9A5E"></path>
+  </svg>
+
+  <div style="position: absolute; left: 0; right: 0; top: 190px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+    <div style="position: relative; display: flex; gap: 8px">
+      <sc-for list="{{letters}}" as="l" hint-placeholder-count="5">
+        <div style="position: relative; animation: kp-in .5s cubic-bezier(.3,1.5,.5,1) {{l.inDelay}} both">
+          <div class="amb" style="animation: kp-bob 2.6s ease-in-out {{l.bobDelay}} infinite">
+            <button onClick="{{l.go}}" aria-label="Play {{l.note}}" style="font: inherit; width: 60px; height: 74px; border: 0; border-radius: 18px; background: {{l.c}}; color: #1F3B2A; font-size: 44px; font-weight: 900; line-height: 1; box-shadow: 0 6px 0 {{l.edge}}; transform: rotate({{l.tilt}}); transform-origin: 50% 100%; animation: {{l.anim}}">{{l.ch}}</button>
+          </div>
+          <div style="position: absolute; left: 22px; top: -10px; font-size: 22px; font-weight: 900; color: {{l.edge}}; opacity: 0; pointer-events: none; animation: {{l.note2}}">♪</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="font-size: 48px; font-weight: 900; letter-spacing: .02em; color: #2F6B45; animation: kp-pop .5s cubic-bezier(.3,1.6,.5,1) .7s both">Jungle</div>
+    <div style="font-size: 16px; font-weight: 800; color: #2F5A3C; animation: kp-pop .4s ease .9s both">Tap the letters!</div>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 60px">
+    <div class="amb" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 28px; border: 4px solid #FF8A3D; animation: kp-ring 1.8s ease-out infinite"></div>
+    <a href="JMap.dc.html" class="amb" style="position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 84px; border-radius: 28px; background: #FF8A3D; color: #1F3B2A; text-decoration: none; font-size: 34px; font-weight: 900; box-shadow: 0 8px 0 #C25A16; animation: kp-breathe 1.8s ease-in-out infinite">
+      <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#1F3B2A"></path></svg>
+      Play
+    </a>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #FFFDF6">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFDF6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path><path d="M19 6a8 8 0 0 1 0 12"></path></svg>
+    Sound on for the best jungle
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { hit: null, on: false }; }
+  ac() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!this._ac) this._ac = new AC();
+    if (this._ac.state === 'suspended') this._ac.resume();
+    return this._ac;
+  }
+  tone(f, at, dur, type, vol) {
+    const a = this.ac(); if (!a) return;
+    const t = a.currentTime + (at || 0);
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  piano(m, at) { const f = 440 * Math.pow(2, (m - 69) / 12); this.tone(f, at, 1.4, 'triangle', 0.2); this.tone(f * 2, at, 0.5, 'sine', 0.05); this.tone(f * 4, at, 0.12, 'sine', 0.02); }
+  componentWillUnmount() { if (this._ac) this._ac.close(); }
+  renderVals() {
+    const s = this.state;
+    const L = [['P', 'Do', '#FF5A5F', '#B8383D', 60], ['I', 'Re', '#FF9F1C', '#B86E0A', 62], ['A', 'Mi', '#FFD23F', '#B8941A', 64], ['N', 'Fa', '#3DDC84', '#1F9A56', 65], ['O', 'Sol', '#2EC4B6', '#1A8C82', 67]];
+    const tilts = ['-6deg', '4deg', '-3deg', '5deg', '-4deg'];
+    const letters = L.map((l, i) => ({
+      ch: l[0], note: l[1], c: l[2], edge: l[3], tilt: tilts[i],
+      inDelay: (0.1 + i * 0.09).toFixed(2) + 's', bobDelay: (-i * 0.35).toFixed(2) + 's',
+      anim: s.hit === i && s.on ? 'kp-boing .45s cubic-bezier(.3,.7,.4,1) both' : 'none',
+      note2: s.hit === i && s.on ? 'kp-float .9s ease-out both' : 'none',
+      go: () => {
+        this.piano(l[4]);
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+        this.setState({ hit: i, on: false });
+        clearTimeout(this._t);
+        this._t = setTimeout(() => this.setState({ on: true }), 30);
+      }
+    }));
+    return { letters };
+  }
+}
+</script>
+</body>
+</html>

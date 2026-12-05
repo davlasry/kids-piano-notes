@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parrot echo ear game</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3B2A}a:hover{color:#0F2318}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+@keyframes kp-pop{0%{transform:scale(.3);opacity:0}55%{transform:scale(1.18);opacity:1}75%{transform:scale(.94)}100%{transform:scale(1);opacity:1}}
+@keyframes kp-wobble{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-7px) rotate(-4deg)}30%{transform:translateX(6px) rotate(3deg)}45%{transform:translateX(-5px) rotate(-2deg)}60%{transform:translateX(3px) rotate(1deg)}}
+@keyframes kp-pad{0%{transform:translateY(0) scale(1)}30%{transform:translateY(6px) scale(.96)}60%{transform:translateY(-4px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+@keyframes kp-sing{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:translateY(0) rotate(3deg)}}
+@keyframes kp-dance{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-10deg) translateY(-10px)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(10deg) translateY(-10px)}}
+@keyframes kp-float{0%{transform:translate(0,0) rotate(-8deg);opacity:0}15%{opacity:1}100%{transform:translate(40px,-80px) rotate(14deg);opacity:0}}
+@keyframes kp-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.97)}}
+@keyframes kp-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes kp-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes kp-wait{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes kp-fly{0%{transform:translateY(0) scale(.4);opacity:1}100%{transform:translateY(-50px) scale(1) rotate(140deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.amb{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4EEDC; font-family: 'Nunito', system-ui, sans-serif; color: #1F3B2A; display: flex; flex-direction: column; padding: 52px 16px 24px; gap: 16px; overflow: hidden; position: relative">
+  <svg aria-hidden="true" width="390" height="260" viewBox="0 0 390 260" style="position: absolute; left: 0; top: 0">
+    <path d="M-10 0 H400 V150 C320 190 250 130 180 170 C110 210 50 160 -10 190 Z" fill="#CFE8B8"></path>
+    <g class="amb" style="transform-origin: 200px 0px; animation: kp-sway 4s ease-in-out infinite">
+      <path d="M40 210 H360" stroke="#C79A6B" stroke-width="12" stroke-linecap="round"></path>
+      <path d="M60 210 V0 M340 210 V0" stroke="#4E9A5E" stroke-width="3"></path>
+    </g>
+  </svg>
+
+  <div style="display: flex; align-items: center; gap: 12px; position: relative">
+    <a href="JMap.dc.html" aria-label="Back to map" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FFFDF6; border-radius: 16px; box-shadow: 0 3px 0 rgba(31,59,42,.18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F3B2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <div style="display: flex; flex-direction: column; line-height: 1.1">
+      <div style="font-size: 22px; font-weight: 900">Parrot echo</div>
+      <div style="font-size: 14px; font-weight: 800; color: #3E7A4F">Sing back what Kiki sang</div>
+    </div>
+  </div>
+
+  <div style="position: relative; height: 130px; display: flex; justify-content: center; align-items: flex-end">
+    <div style="position: relative; width: 96px; height: 110px">
+      <sc-for list="{{floats}}" as="f" hint-placeholder-count="3">
+        <div style="position: absolute; left: 76px; top: 20px; font-size: 30px; font-weight: 900; color: {{f.c}}; opacity: 0; animation: {{f.anim}}">♪</div>
+      </sc-for>
+      <div style="width: 96px; height: 110px; transform-origin: 50% 100%; animation: {{kikiAnim}}">
+        <div class="amb" style="width: 96px; height: 110px; transform-origin: 50% 100%; animation: kp-breathe 3s ease-in-out infinite">
+          <svg width="96" height="110" viewBox="0 0 110 120" role="img" aria-label="Kiki singing">
+            <path d="M20 112 C30 70 30 40 55 30 C82 22 98 46 92 76 C88 98 70 112 20 112 Z" fill="#FF6B6B"></path>
+            <path d="M40 112 C48 86 62 76 78 80 C72 98 62 108 40 112 Z" fill="#4D96FF"></path>
+            <circle cx="70" cy="48" r="11" fill="#FFFDF6"></circle>
+            <circle class="amb" cx="72" cy="48" r="5" fill="#1F3B2A" style="transform-box: fill-box; transform-origin: center; animation: kp-blink 4s infinite"></circle>
+            <path d="M86 52 C100 46 108 56 100 64 L86 60 Z" fill="#FF8A3D"></path>
+            <path d="M86 62 L100 66 C98 74 90 74 86 66 Z" fill="#C25A16" style="transform-box: fill-box; transform-origin: 0% 0%; transform: rotate({{beak}}); transition: transform .08s ease"></path>
+            <path d="M46 30 C44 16 52 8 60 6 C58 16 58 22 56 30 Z" fill="#3DDC84"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative">
+    <div style="font-size: 18px; font-weight: 900; animation: {{titleAnim}}">{{title}}</div>
+    <div style="display: flex; gap: 12px">
+      <sc-for list="{{slots}}" as="sl" hint-placeholder-count="3">
+        <div style="position: relative; width: 70px; height: 70px">
+          <div class="{{sl.ambClass}}" style="width: 70px; height: 70px; border-radius: 22px; border: {{sl.border}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: {{sl.fs}}; font-weight: 900; color: {{sl.fg}}; background: {{sl.bg}}; box-shadow: {{sl.shadow}}; transition: background .2s ease; animation: {{sl.anim}}">{{sl.text}}</div>
+          <div style="position: absolute; left: 35px; top: 35px; width: 0; height: 0">
+            <sc-for list="{{sl.sparks}}" as="p" hint-placeholder-count="6">
+              <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate({{p.rot}})">
+                <div style="position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: {{p.c}}; opacity: 0; animation: {{p.anim}}"></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <button onClick="{{listen}}" style="font: inherit; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #FFFDF6; color: #1F3B2A; font-size: 17px; font-weight: 900; box-shadow: 0 3px 0 rgba(31,59,42,.18)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F3B2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg>
+      {{listenLabel}}
+    </button>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 14px; font-weight: 800; color: #3E7A4F; text-align: center">Level 1 uses 3 big pads, later the full keyboard</div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{pads}}" as="p" hint-placeholder-count="3">
+        <button onClick="{{p.tap}}" aria-label="{{p.name}}" style="font: inherit; height: 150px; border: 0; border-radius: 26px; background: {{p.bg}}; color: #1F3B2A; font-size: 26px; font-weight: 900; box-shadow: 0 7px 0 {{p.edge}}, 0 0 0 {{p.ring}} rgba(255,253,246,.9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; filter: brightness({{p.bright}}); transition: filter .15s ease, box-shadow .15s ease; animation: {{p.anim}}">{{p.name}}<span style="font-size: 16px; font-weight: 800">{{p.letter}}</span></button>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { seq: [0, 1, 2], got: 0, singing: -1, padLit: null, padOn: false, padHit: null, noOn: false, slotOn: false, sung: false, won: false, wonOn: false, floatIdx: -1, floatOn: false };
+  }
+  ac() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!this._ac) this._ac = new AC();
+    if (this._ac.state === 'suspended') this._ac.resume();
+    return this._ac;
+  }
+  tone(f, at, dur, type, vol, f2) {
+    const a = this.ac(); if (!a) return;
+    const t = a.currentTime + (at || 0);
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur * 0.8);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  piano(m, at) { const f = this.hz(m); this.tone(f, at, 1.2, 'triangle', 0.2); this.tone(f * 2, at, 0.5, 'sine', 0.05); this.tone(f * 4, at, 0.12, 'sine', 0.02); }
+  fire(k, extra) {
+    this.setState({ ...extra, [k]: false });
+    clearTimeout(this['_t' + k]);
+    this['_t' + k] = setTimeout(() => this.setState({ [k]: true }), 30);
+  }
+  clearSong() { (this._song || []).forEach(clearTimeout); this._song = []; }
+  sing(seq) {
+    this.clearSong();
+    this.setState({ got: 0, sung: true, won: false });
+    seq.forEach((p, k) => {
+      this._song.push(setTimeout(() => {
+        this.piano(this.MIDI[p]);
+        this.fire('floatOn', { singing: k, padLit: p, floatIdx: k });
+        this.fire('padOn', { padHit: null });
+      }, 300 + k * 650));
+    });
+    this._song.push(setTimeout(() => this.setState({ singing: -1, padLit: null }), 300 + seq.length * 650));
+  }
+  componentWillUnmount() { this.clearSong(); if (this._ac) this._ac.close(); }
+  renderVals() {
+    const P = [['Do', 'C', '#FF5A5F', '#B8383D', 60], ['Mi', 'E', '#FFD23F', '#C79A10', 64], ['Sol', 'G', '#2EC4B6', '#1A8C82', 67]];
+    this.MIDI = P.map((p) => p[4]);
+    const s = this.state;
+    const busy = s.singing >= 0;
+    const pads = P.map((p, i) => ({
+      name: p[0], letter: p[1], bg: p[2], edge: p[3],
+      bright: s.padLit === i ? '1.12' : '1',
+      ring: s.padLit === i ? '5px' : '0px',
+      anim: (s.padLit === i || s.padHit === i) && s.padOn ? 'kp-pad .3s cubic-bezier(.2,.8,.3,1) both' : 'none',
+      tap: () => {
+        this.piano(p[4]);
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+        this.fire('padOn', { padHit: i, padLit: null });
+        if (busy || !s.sung || s.won) return;
+        if (s.seq[s.got] === i) {
+          const g = s.got + 1;
+          this.fire('slotOn', { got: g });
+          if (g >= s.seq.length) {
+            setTimeout(() => {
+              this.fire('wonOn', { won: true });
+              [84, 88, 91, 96, 100].forEach((m, k) => this.tone(this.hz(m), k * 0.06, 0.3, 'sine', 0.08));
+              this.tone(1300, 0.4, 0.09, 'sine', 0.1, 1900); this.tone(1500, 0.52, 0.1, 'sine', 0.1, 2200);
+            }, 450);
+          }
+        } else {
+          this.fire('noOn');
+          setTimeout(() => { this.tone(392, 0, 0.2, 'sine', 0.1, 370); this.tone(330, 0.17, 0.3, 'sine', 0.1, 300); }, 250);
+          setTimeout(() => this.sing(s.seq), 1200);
+        }
+      }
+    }));
+    const slots = s.seq.map((p, k) => {
+      const filled = k < s.got || (busy && k <= s.singing);
+      const fresh = k === s.got - 1 && s.slotOn;
+      return {
+        text: filled ? P[p][0] : '?',
+        fs: filled ? '20px' : '28px',
+        fg: filled ? '#1F3B2A' : '#8A7A50',
+        bg: filled ? P[p][2] : '#FFFDF6',
+        border: filled ? '0' : '3px dashed #BFAF86',
+        shadow: filled ? '0 4px 0 rgba(31,59,42,.25)' : 'none',
+        ambClass: !filled && k === s.got && s.sung && !busy ? 'amb' : '',
+        anim: s.noOn && k === s.got ? 'kp-wobble .42s ease both' : fresh || (busy && k === s.singing && s.floatOn) ? 'kp-pop .3s cubic-bezier(.3,1.6,.5,1) both' : !filled && k === s.got && s.sung && !busy ? 'kp-wait 1.2s ease-in-out infinite' : 'none',
+        sparks: Array.from({ length: 6 }, (_, j) => ({ rot: (j * 60) + 'deg', c: [P[p][2], '#FFD23F', '#FF8A3D'][j % 3], anim: fresh && !busy ? 'kp-fly .5s ease-out both' : 'none' }))
+      };
+    });
+    const floats = [0, 1, 2].map((k) => ({ c: s.floatIdx === k ? P[s.seq[k]][2] : '#FF5A5F', anim: s.floatIdx === k && s.floatOn ? 'kp-float 1s ease-out both' : 'none' }));
+    return {
+      pads, slots, floats,
+      beak: busy && s.floatOn ? '22deg' : '0deg',
+      kikiAnim: s.won && s.wonOn ? 'kp-dance .8s ease-in-out 3' : busy && s.floatOn ? 'kp-sing .4s ease both' : 'none',
+      title: s.won ? 'Perfect echo!' : busy ? 'Listen…' : s.sung ? 'Your turn!' : 'Kiki will sing 3 notes',
+      titleAnim: s.won && s.wonOn ? 'kp-pop .35s cubic-bezier(.3,1.6,.5,1) both' : 'none',
+      listenLabel: s.won ? 'New song' : s.sung ? 'Hear again' : 'Listen',
+      listen: () => {
+        if (busy) return;
+        let seq = s.seq;
+        if (s.won) { seq = [0, 1, 2].map(() => Math.floor(Math.random() * 3)); this.setState({ seq }); }
+        this.sing(seq);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

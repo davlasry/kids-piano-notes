@@ -1,0 +1,50 @@
+:root {
+  --ground: #F4EEDC;
+  --card: #FFFDF6;
+  --green1: #CFE8B8;
+  --green2: #8CC77A;
+  --green3: #4E9A5E;
+  --green4: #2F6B45;
+  --green-text: #3E7A4F;
+  --ink: #1F3B2A;
+  --cta: #FF8A3D;
+  --cta-edge: #C25A16;
+  --ease-snappy: cubic-bezier(.2,.8,.3,1);
+  --ease-bouncy: cubic-bezier(.3,1.6,.5,1);
+  --font: 'Nunito', system-ui, sans-serif;
+  --font-music: 'Noto Music', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body {
+  background: var(--green4);
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; color: inherit; }
+a { color: var(--ink); }
+
+/* Phone-sized stage: full screen on phones, centered 390-wide column on larger screens.
+   Screens are designed at 390×844 and must flex vertically (min 640 tall). */
+.app {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  margin: 0 auto;
+  background: var(--ground);
+  overflow: hidden;
+}
+
+/* Reduced motion: in-app toggle sets data-reduce-motion on <html>; OS setting handled by media query. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion='false']) .amb { animation: none !important; }
+}
+html[data-reduce-motion='true'] .amb { animation: none !important; }

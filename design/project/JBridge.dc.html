@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frog bridge melody game</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3B2A}a:hover{color:#0F2318}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+@keyframes kp-pop{0%{transform:scale(.3);opacity:0}55%{transform:scale(1.18);opacity:1}75%{transform:scale(.94)}100%{transform:scale(1);opacity:1}}
+@keyframes kp-press{0%{transform:translateY(0)}35%{transform:translateY(6px) scaleY(.97)}100%{transform:translateY(0)}}
+@keyframes kp-wobble{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-6px) rotate(-8deg)}30%{transform:translateX(5px) rotate(7deg)}45%{transform:translateX(-4px) rotate(-5deg)}60%{transform:translateX(3px) rotate(3deg)}}
+@keyframes kp-arc{0%{transform:translateY(0) scale(1.2,.8)}15%{transform:translateY(-10px) scale(.9,1.15)}50%{transform:translateY(-46px) scale(.95,1.08) rotate(-8deg)}85%{transform:translateY(-6px) scale(1,1)}92%{transform:translateY(0) scale(1.22,.78)}100%{transform:translateY(0) scale(1)}}
+@keyframes kp-ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes kp-sink{0%,100%{transform:translateY(0)}40%{transform:translateY(6px)}70%{transform:translateY(-2px)}}
+@keyframes kp-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes kp-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.05,.95)}}
+@keyframes kp-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes kp-dash{to{stroke-dashoffset:-40}}
+@keyframes kp-glowbox{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes kp-fly{0%{transform:translateY(0) scale(.4);opacity:1}100%{transform:translateY(-34px) scale(1) rotate(120deg);opacity:0}}
+@keyframes kp-flyby{0%{transform:translate(-60px,0)}50%{transform:translate(200px,-20px)}100%{transform:translate(460px,10px)}}
+@keyframes kp-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.2)}}
+@keyframes kp-victory{0%,100%{transform:translateY(0) scale(1)}10%{transform:translateY(0) scale(1.2,.8)}45%{transform:translateY(-34px) scale(.9,1.12) rotate(-12deg)}80%{transform:translateY(0) scale(1.15,.85)}}
+@keyframes kp-fallS{0%{transform:translateY(-30px) rotate(0)}100%{transform:translateY(240px) rotate(720deg)}}
+@media (prefers-reduced-motion: reduce){.amb{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4EEDC; font-family: 'Nunito', system-ui, sans-serif; color: #1F3B2A; display: flex; flex-direction: column; padding: 52px 16px 24px; gap: 12px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="JMap.dc.html" aria-label="Back to map" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FFFDF6; border-radius: 16px; box-shadow: 0 3px 0 rgba(31,59,42,.18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F3B2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column; line-height: 1.1">
+      <div style="font-size: 22px; font-weight: 900">Frog bridge</div>
+      <div style="font-size: 14px; font-weight: 800; color: #3E7A4F">Play the notes to hop across</div>
+    </div>
+    <button onClick="{{listen}}" aria-label="Hear the song" style="width: 48px; height: 48px; border: 0; display: flex; align-items: center; justify-content: center; background: #FFFDF6; border-radius: 16px; box-shadow: 0 3px 0 rgba(31,59,42,.18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F3B2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg>
+    </button>
+  </div>
+
+  <div style="background: #FFFDF6; border-radius: 24px; padding: 6px 10px; box-shadow: 0 4px 0 rgba(31,59,42,.15), 0 12px 22px rgba(31,59,42,.10); position: relative">
+    <svg width="338" height="140" viewBox="0 0 338 140" role="img" aria-label="Five note melody on the treble staff">
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="5">
+        <rect class="amb" x="{{n.boxX}}" y="18" width="40" height="112" rx="12" fill="{{n.box}}" style="animation: {{n.boxAnim}}"></rect>
+      </sc-for>
+      <g stroke="#1F3B2A" stroke-width="2"><line x1="6" y1="36" x2="332" y2="36"></line><line x1="6" y1="52" x2="332" y2="52"></line><line x1="6" y1="68" x2="332" y2="68"></line><line x1="6" y1="84" x2="332" y2="84"></line><line x1="6" y1="100" x2="332" y2="100"></line></g>
+      <text x="10" y="108" font-size="86" font-family="'Noto Music', serif" fill="#1F3B2A">𝄞</text>
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="5">
+        <g style="transform-box: fill-box; transform-origin: center; animation: {{n.anim}}">
+          <sc-if value="{{n.ledger}}" hint-placeholder-val="{{ false }}">
+            <line x1="{{n.ledgerX1}}" y1="116" x2="{{n.ledgerX2}}" y2="116" stroke="#1F3B2A" stroke-width="2"></line>
+          </sc-if>
+          <ellipse cx="{{n.x}}" cy="{{n.y}}" rx="11" ry="8.5" transform="rotate(-20 {{n.x}} {{n.y}})" fill="{{n.fill}}" stroke="#1F3B2A" stroke-width="2.5" style="transition: fill .2s ease"></ellipse>
+          <line x1="{{n.stemX}}" y1="{{n.y}}" x2="{{n.stemX}}" y2="{{n.stemTop}}" stroke="#1F3B2A" stroke-width="2.5"></line>
+        </g>
+      </sc-for>
+    </svg>
+    <div style="position: absolute; left: {{spark.x}}; top: {{spark.y}}; width: 0; height: 0">
+      <sc-for list="{{spark.bits}}" as="p" hint-placeholder-count="8">
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate({{p.rot}})">
+          <div style="position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: {{p.c}}; opacity: 0; animation: {{p.anim}}"></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: relative; height: 210px; border-radius: 26px; overflow: hidden; background: #6EC6E8">
+    <svg aria-hidden="true" width="358" height="210" viewBox="0 0 358 210" style="position: absolute; inset: 0">
+      <path d="M0 0 H358 V36 C300 50 240 28 180 40 C120 52 60 30 0 44 Z" fill="#8CC77A"></path>
+      <path d="M0 210 V168 C60 156 120 176 180 166 C240 156 300 174 358 162 V210 Z" fill="#8CC77A"></path>
+      <path class="amb" d="M10 96 C60 88 90 104 130 96 C170 88 190 104 230 96" stroke="#A8E0F2" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="24 16" style="animation: kp-dash 2.4s linear infinite"></path>
+      <path class="amb" d="M150 136 C190 128 220 144 260 136 C300 128 320 144 350 136" stroke="#A8E0F2" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="20 20" style="animation: kp-dash 3s linear -1s infinite"></path>
+      <g class="amb" style="transform-origin: 320px 60px; animation: kp-bob 3s ease-in-out infinite"><path d="M300 60 a16 9 0 1 0 32 0 a16 9 0 1 0 -32 0 Z M316 60 L332 56 L330 64 Z" fill="#4E9A5E"></path></g>
+      <g class="amb" style="transform-origin: 40px 70px; animation: kp-bob 3.6s ease-in-out -1s infinite"><path d="M26 70 a14 8 0 1 0 28 0 a14 8 0 1 0 -28 0 Z" fill="#4E9A5E"></path></g>
+    </svg>
+    <div class="amb" aria-hidden="true" style="position: absolute; left: 0; top: 50px; animation: kp-flyby 6s linear 1s infinite">
+      <div style="position: relative; width: 26px; height: 10px">
+        <div style="position: absolute; left: 4px; top: 4px; width: 22px; height: 4px; border-radius: 4px; background: #4D96FF"></div>
+        <div class="amb" style="position: absolute; left: 8px; top: -6px; width: 8px; height: 10px; border-radius: 50%; background: rgba(255,253,246,.85); animation: kp-flap .12s linear infinite"></div>
+      </div>
+    </div>
+    <sc-for list="{{stones}}" as="s" hint-placeholder-count="5">
+      <div style="position: absolute; left: {{s.x}}; top: {{s.y}}; width: 56px; height: 34px">
+        <div style="position: absolute; inset: -4px; border-radius: 50%; border: 3px solid #FFFDF6; opacity: 0; animation: {{s.ring}}"></div>
+        <div style="width: 56px; height: 34px; border-radius: 50%; background: {{s.bg}}; box-shadow: 0 5px 0 rgba(31,59,42,.25); transition: background .25s ease .45s; animation: {{s.sink}}"></div>
+      </div>
+    </sc-for>
+    <div style="position: absolute; left: {{frogX}}; top: {{frogY}}; width: 44px; height: 36px; transition: left .5s linear, top .5s linear">
+      <div style="width: 44px; height: 36px; transform-origin: 50% 100%; animation: {{frogAnim}}">
+        <div class="amb" style="width: 44px; height: 36px; transform-origin: 50% 100%; animation: kp-breathe 2.4s ease-in-out infinite">
+          <svg width="44" height="36" viewBox="0 0 44 36" role="img" aria-label="Frog"><ellipse cx="22" cy="24" rx="20" ry="12" fill="#3DDC84"></ellipse><circle cx="12" cy="10" r="8" fill="#3DDC84"></circle><circle cx="32" cy="10" r="8" fill="#3DDC84"></circle><circle cx="12" cy="10" r="4" fill="#FFFDF6"></circle><circle cx="32" cy="10" r="4" fill="#FFFDF6"></circle><g class="amb" style="transform-box: fill-box; transform-origin: center; animation: kp-blink 3.5s infinite"><circle cx="13" cy="10" r="2" fill="#1F3B2A"></circle><circle cx="33" cy="10" r="2" fill="#1F3B2A"></circle></g><path d="M14 26 C20 30 26 30 30 26" stroke="#1F3B2A" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+        </div>
+      </div>
+    </div>
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{confetti}}" as="b" hint-placeholder-count="16">
+        <div aria-hidden="true" style="position: absolute; left: {{b.x}}; top: 0; width: 7px; height: 11px; background: {{b.c}}; border-radius: 2px; transform: translateY(-30px); animation: {{b.anim}}"></div>
+      </sc-for>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{again}}" style="font: inherit; min-height: 52px; border: 0; border-radius: 18px; background: #FF8A3D; color: #1F3B2A; font-size: 20px; font-weight: 900; box-shadow: 0 5px 0 #C25A16; animation: kp-pop .45s cubic-bezier(.3,1.6,.5,1) .3s both">You crossed! Play the song again</button>
+  </sc-if>
+
+  <div style="flex: 1"></div>
+  <div style="position: relative; height: 190px; background: #3E7A4F; border-radius: 22px; padding: 10px 6px 6px; box-sizing: border-box; box-shadow: 0 8px 0 #285638">
+    <div style="display: flex; gap: 4px; height: 100%">
+      <sc-for list="{{keys}}" as="k" hint-placeholder-count="7">
+        <button aria-label="{{k.name}}" onClick="{{k.tap}}" style="font: inherit; flex: 1; min-width: 0; height: 100%; background: {{k.bg}}; border: 0; border-radius: 0 0 14px 14px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 0 10px; gap: 2px; color: #1F3B2A; box-shadow: inset 0 -6px 0 rgba(31,59,42,.12); transform-origin: top center; transition: background .3s ease; animation: {{k.anim}}">
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: {{k.dot}}"></div>
+          <div style="font-size: 15px; font-weight: 900">{{k.label}}</div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="position: absolute; top: 10px; left: 6px; right: 6px; height: 100px; pointer-events: none">
+      <div style="position: absolute; left: 10.3%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+      <div style="position: absolute; left: 24.6%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+      <div style="position: absolute; left: 53.2%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+      <div style="position: absolute; left: 67.5%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+      <div style="position: absolute; left: 81.8%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showLabels":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 0, pressed: null, pressOn: false, hopOn: false, noOn: false, lit: null }; }
+  ac() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!this._ac) this._ac = new AC();
+    if (this._ac.state === 'suspended') this._ac.resume();
+    return this._ac;
+  }
+  tone(f, at, dur, type, vol, f2) {
+    const a = this.ac(); if (!a) return;
+    const t = a.currentTime + (at || 0);
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur * 0.8);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  noise(at, dur, freq, vol) {
+    const a = this.ac(); if (!a) return;
+    const t = a.currentTime + (at || 0);
+    const len = Math.floor(a.sampleRate * dur);
+    const b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    const s = a.createBufferSource(); s.buffer = b;
+    const fl = a.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = freq || 1200; fl.Q.value = 0.9;
+    const g = a.createGain(); g.gain.value = vol || 0.2;
+    s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(t);
+  }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  piano(m, at) { const f = this.hz(m); this.tone(f, at, 1.4, 'triangle', 0.2); this.tone(f * 2, at, 0.5, 'sine', 0.05); this.tone(f * 4, at, 0.12, 'sine', 0.02); }
+  fire(k, extra) {
+    this.setState({ ...extra, [k]: false });
+    clearTimeout(this['_t' + k]);
+    this['_t' + k] = setTimeout(() => this.setState({ [k]: true }), 30);
+  }
+  componentWillUnmount() { (this._song || []).forEach(clearTimeout); if (this._ac) this._ac.close(); }
+  renderVals() {
+    const N = [['Do','C','#FF5A5F'],['Re','D','#FF9F1C'],['Mi','E','#FFD23F'],['Fa','F','#3DDC84'],['Sol','G','#2EC4B6'],['La','A','#4D96FF'],['Si','B','#9B5DE5']];
+    const MIDI = [60, 62, 64, 65, 67, 69, 71];
+    const song = [2, 1, 0, 1, 2];
+    const s = this.state, step = s.step;
+    const labels = this.props.showLabels ?? true;
+    const done = step >= song.length;
+    const notes = song.map((p, i) => {
+      const x = 110 + i * 50, y = 116 - p * 8;
+      return {
+        x, y, boxX: x - 20, stemX: x + 11, stemTop: y - 44,
+        ledger: p === 0, ledgerX1: x - 18, ledgerX2: x + 18,
+        fill: i < step ? N[p][2] : '#1F3B2A',
+        box: i === step ? '#FFE9A8' : 'transparent',
+        boxAnim: i === step ? 'kp-glowbox 1.2s ease-in-out infinite' : 'none',
+        anim: i === step - 1 && s.hopOn ? 'kp-pop .3s cubic-bezier(.3,1.6,.5,1) both' : 'none'
+      };
+    });
+    const last = step > 0 ? notes[step - 1] : notes[0];
+    const stonePos = [[10, 120], [80, 92], [150, 116], [220, 88], [292, 110]];
+    const stones = stonePos.map(([x, y], i) => ({
+      x: x + 'px', y: y + 'px', bg: i < step ? N[song[i]][2] : '#BFAF86',
+      ring: i === step - 1 && s.hopOn ? 'kp-ring .6s ease-out .45s both' : 'none',
+      sink: i === step - 1 && s.hopOn ? 'kp-sink .4s ease .45s both' : 'none'
+    }));
+    const frog = step === 0 ? [10, 172] : [stonePos[step - 1][0] + 6, stonePos[step - 1][1] - 24];
+    const C = N.map((n) => n[2]);
+    const keys = N.map((n, i) => ({
+      name: n[0] + ' ' + n[1], label: labels ? n[0] : '', dot: n[2],
+      bg: s.lit === i ? n[2] : '#FFFDF6',
+      anim: s.pressed === i && s.pressOn ? 'kp-press .27s cubic-bezier(.2,.8,.3,1) both' : 'none',
+      tap: () => {
+        this.piano(MIDI[i]);
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+        this.fire('pressOn', { pressed: i });
+        if (done) return;
+        if (song[step] === i) {
+          this.setState({ step: step + 1, lit: i });
+          this.fire('hopOn');
+          this.tone(260, 0.05, 0.24, 'sine', 0.12, 640);
+          setTimeout(() => this.noise(0, 0.35, 1800, 0.22), 450);
+          clearTimeout(this._lit); this._lit = setTimeout(() => this.setState({ lit: null }), 500);
+          if (step + 1 >= song.length) setTimeout(() => { [72, 76, 79, 84].forEach((m, k) => this.piano(m, k * 0.11)); }, 700);
+        } else {
+          this.fire('noOn');
+          setTimeout(() => { this.tone(392, 0, 0.2, 'sine', 0.1, 370); this.tone(330, 0.17, 0.3, 'sine', 0.1, 300); }, 250);
+        }
+      }
+    }));
+    return {
+      notes, stones, keys, done,
+      spark: {
+        x: (10 + last.x) + 'px', y: (6 + last.y) + 'px',
+        bits: Array.from({ length: 8 }, (_, i) => ({ rot: (i * 45) + 'deg', c: [N[song[Math.max(0, step - 1)]][2], '#FFD23F', '#FFFDF6'][i % 3], anim: step > 0 && s.hopOn ? 'kp-fly .5s ease-out both' : 'none' }))
+      },
+      confetti: Array.from({ length: 16 }, (_, i) => ({ x: ((i * 23) % 96) + '%', c: C[i % 7], anim: 'kp-fallS ' + (1.2 + (i % 4) * 0.2).toFixed(2) + 's cubic-bezier(.3,.2,.6,1) ' + (0.5 + (i % 5) * 0.06).toFixed(2) + 's both' })),
+      frogX: frog[0] + 'px', frogY: frog[1] + 'px',
+      frogAnim: done ? 'kp-victory .9s ease-in-out .6s infinite' : s.hopOn && step > 0 ? 'kp-arc .5s ease-in-out both' : s.noOn ? 'kp-wobble .45s ease both' : 'none',
+      again: () => { this.setState({ step: 0, lit: null }); this.tone(520, 0, 0.12, 'sine', 0.14, 1100); },
+      listen: () => {
+        (this._song || []).forEach(clearTimeout);
+        this._song = song.map((p, k) => setTimeout(() => { this.piano(MIDI[p]); this.setState({ lit: p }); }, k * 420));
+        this._song.push(setTimeout(() => this.setState({ lit: null }), song.length * 420));
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jungle map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3B2A}a:hover{color:#0F2318}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+@keyframes kp-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes kp-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes kp-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes kp-dash{to{stroke-dashoffset:-26}}
+@keyframes kp-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+@keyframes kp-flutter{0%{transform:translate(0,0)}25%{transform:translate(80px,-20px)}50%{transform:translate(150px,10px)}75%{transform:translate(70px,26px)}100%{transform:translate(0,0)}}
+@keyframes kp-flutter2{0%{transform:translate(0,0)}25%{transform:translate(-60px,30px)}50%{transform:translate(-120px,-10px)}75%{transform:translate(-50px,-30px)}100%{transform:translate(0,0)}}
+@keyframes kp-flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.25)}}
+@keyframes kp-glow{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes kp-boing{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.2,.8)}50%{transform:translateY(-16px) scale(.9,1.12)}80%{transform:translateY(0) scale(1.08,.92)}100%{transform:translateY(0) scale(1)}}
+@keyframes kp-wobble{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-6px) rotate(-6deg)}40%{transform:translateX(5px) rotate(5deg)}60%{transform:translateX(-3px) rotate(-3deg)}80%{transform:translateX(2px) rotate(1deg)}}
+@keyframes kp-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes kp-float{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}100%{transform:translateY(-50px) rotate(14deg);opacity:0}}
+@keyframes kp-in{0%{transform:translateY(20px) scale(.9);opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.amb{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4EEDC; font-family: 'Nunito', system-ui, sans-serif; color: #1F3B2A; position: relative; overflow: hidden">
+  <svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; inset: 0">
+    <path d="M-20 0 H410 V150 C320 190 250 120 170 160 C90 200 40 150 -20 190 Z" fill="#CFE8B8"></path>
+    <path d="M-20 844 V560 C60 520 120 600 200 560 C280 520 330 580 410 540 V844 Z" fill="#8CC77A"></path>
+    <path d="M-20 844 V690 C80 650 150 720 230 680 C300 650 350 700 410 680 V844 Z" fill="#4E9A5E"></path>
+    <g fill="#2F6B45">
+      <g class="amb" style="transform-origin: 0px 265px; animation: kp-sway 5s ease-in-out infinite"><path d="M0 260 C30 230 70 230 90 250 C60 270 30 275 0 260 Z"></path></g>
+      <g class="amb" style="transform-origin: 0px 300px; animation: kp-sway 6s ease-in-out -1s infinite"><path d="M0 300 C25 280 55 285 70 300 C45 315 20 315 0 300 Z"></path></g>
+      <g class="amb" style="transform-origin: 390px 380px; animation: kp-sway 5.5s ease-in-out -2s infinite"><path d="M390 380 C360 350 320 350 300 370 C330 390 360 395 390 380 Z"></path></g>
+      <g class="amb" style="transform-origin: 390px 420px; animation: kp-sway 4.8s ease-in-out -3s infinite"><path d="M390 420 C365 400 335 405 320 420 C345 435 370 435 390 420 Z"></path></g>
+    </g>
+    <path d="M72 706 C200 704 300 690 290 640 C280 580 90 590 100 520 C110 450 300 470 290 400 C280 330 100 350 110 280 C120 220 260 230 260 180" fill="none" stroke="#FFFDF6" stroke-width="22" stroke-linecap="round"></path>
+    <path class="amb" d="M72 706 C200 704 300 690 290 640 C280 580 90 590 100 520 C110 450 300 470 290 400 C280 330 100 350 110 280 C120 220 260 230 260 180" fill="none" stroke="#E2D6B4" stroke-width="4" stroke-dasharray="1 12" stroke-linecap="round" style="animation: kp-dash 1.4s linear infinite"></path>
+  </svg>
+
+  <div class="amb" aria-hidden="true" style="position: absolute; left: 120px; top: 230px; animation: kp-flutter 11s ease-in-out infinite">
+    <div class="amb" style="display: flex; gap: 1px; animation: kp-flap .32s ease-in-out infinite"><div style="width: 11px; height: 13px; border-radius: 60% 40% 50% 50%; background: #FF9F1C"></div><div style="width: 11px; height: 13px; border-radius: 40% 60% 50% 50%; background: #FF9F1C"></div></div>
+  </div>
+  <div class="amb" aria-hidden="true" style="position: absolute; left: 300px; top: 560px; animation: kp-flutter2 13s ease-in-out -4s infinite">
+    <div class="amb" style="display: flex; gap: 1px; animation: kp-flap .28s ease-in-out infinite"><div style="width: 9px; height: 11px; border-radius: 60% 40% 50% 50%; background: #9B5DE5"></div><div style="width: 9px; height: 11px; border-radius: 40% 60% 50% 50%; background: #9B5DE5"></div></div>
+  </div>
+  <sc-for list="{{fireflies}}" as="f" hint-placeholder-count="5">
+    <div class="amb" aria-hidden="true" style="position: absolute; left: {{f.x}}; top: {{f.y}}; width: 6px; height: 6px; border-radius: 50%; background: #FFE9A8; box-shadow: 0 0 8px 2px rgba(255,233,168,.9); animation: kp-glow {{f.d}} ease-in-out infinite"></div>
+  </sc-for>
+
+  <div style="position: absolute; top: 52px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center">
+    <a href="JStickers.dc.html" style="display: flex; align-items: center; gap: 8px; background: #FFFDF6; border-radius: 999px; padding: 6px 14px 6px 8px; text-decoration: none; font-weight: 900; font-size: 18px; box-shadow: 0 3px 0 rgba(31,59,42,.18), 0 10px 18px rgba(31,59,42,.10)">
+      <div class="amb" style="width: 30px; height: 30px; animation: kp-twinkle 2.4s ease-in-out infinite">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l3.6 7.6 8.2 1-6 5.7 1.6 8.2L15 20.4 7.6 24.5l1.6-8.2-6-5.7 8.2-1z" fill="#FFC940" stroke="#C78A10" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+      </div>
+      12 stickers
+    </a>
+    <div role="group" aria-label="Note names" style="display: flex; background: #FFFDF6; border-radius: 999px; padding: 4px; gap: 2px; box-shadow: 0 3px 0 rgba(31,59,42,.18)">
+      <button onClick="{{pickSol}}" style="font: inherit; font-weight: 900; font-size: 15px; border: 0; border-radius: 999px; padding: 6px 12px; min-height: 40px; background: {{solBg}}; color: {{solFg}}; transition: background .25s ease, color .25s ease">Do Re Mi</button>
+      <button onClick="{{pickAbc}}" style="font: inherit; font-weight: 900; font-size: 15px; border: 0; border-radius: 999px; padding: 6px 12px; min-height: 40px; background: {{abcBg}}; color: {{abcFg}}; transition: background .25s ease, color .25s ease">C D E</button>
+    </div>
+  </div>
+
+  <sc-for list="{{stops}}" as="s" hint-placeholder-count="10">
+    <div style="position: absolute; left: {{s.x}}; top: {{s.y}}; width: {{s.size}}; height: {{s.size}}; animation: kp-in .4s cubic-bezier(.3,1.5,.5,1) {{s.inDelay}} both">
+      <sc-if value="{{s.cur}}" hint-placeholder-val="{{ false }}">
+        <div class="amb" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 4px solid #FF8A3D; box-sizing: border-box; animation: kp-ring 1.6s ease-out infinite"></div>
+        <div class="amb" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 4px solid #FF8A3D; box-sizing: border-box; animation: kp-ring 1.6s ease-out .8s infinite"></div>
+      </sc-if>
+      <div class="{{s.ambClass}}" style="width: 100%; height: 100%; animation: {{s.idle}}">
+        <button onClick="{{s.tap}}" aria-label="{{s.aria}}" style="font: inherit; width: 100%; height: 100%; padding: 0; border-radius: 50%; background: {{s.bg}}; color: {{s.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; box-shadow: 0 4px 0 {{s.edge}}, 0 10px 16px rgba(31,59,42,.15); border: 3px solid #FFFDF6; transform-origin: 50% 100%; animation: {{s.anim}}">{{s.label}}</button>
+      </div>
+      <div style="position: absolute; left: 50%; top: -14px; font-size: 20px; font-weight: 900; color: #C25A16; opacity: 0; pointer-events: none; animation: {{s.float}}">♪</div>
+    </div>
+  </sc-for>
+
+  <sc-for list="{{animals}}" as="a" hint-placeholder-count="4">
+    <div class="amb" style="position: absolute; left: {{a.x}}; top: {{a.y}}; animation: kp-bob 3.2s ease-in-out {{a.delay}} infinite">
+      <button onClick="{{a.tap}}" aria-label="{{a.name}}: {{a.mode}}" style="font: inherit; display: flex; align-items: center; gap: 8px; background: #FFFDF6; border: 0; border-radius: 18px; padding: 6px 12px 6px 6px; color: #1F3B2A; text-align: left; box-shadow: 0 3px 0 rgba(31,59,42,.18), 0 10px 18px rgba(31,59,42,.10); transform: rotate({{a.tilt}})">
+        <div style="width: 40px; height: 40px; border-radius: 50%; background: {{a.fill}}; display: flex; align-items: center; justify-content: center; gap: 6px; transform-origin: 50% 100%; animation: {{a.anim}}">
+          <div style="width: 7px; height: 7px; border-radius: 50%; background: #1F3B2A"></div><div style="width: 7px; height: 7px; border-radius: 50%; background: #1F3B2A"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; line-height: 1.1">
+          <div style="font-size: 15px; font-weight: 900">{{a.name}}</div>
+          <div style="font-size: 13px; font-weight: 800; color: #3E7A4F">{{a.mode}}</div>
+        </div>
+      </button>
+    </div>
+  </sc-for>
+
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 28px">
+    <div class="amb" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 24px; border: 4px solid #FF8A3D; animation: kp-ring 2s ease-out infinite"></div>
+    <a href="JStaff.dc.html" class="amb" style="position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 68px; border-radius: 24px; background: #FF8A3D; color: #1F3B2A; text-decoration: none; font-size: 26px; font-weight: 900; box-shadow: 0 7px 0 #C25A16; animation: kp-breathe 2s ease-in-out infinite">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#1F3B2A"></path></svg>
+      Play level 6
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tapped: null, on: false, animal: null, aOn: false, abc: false }; }
+  ac() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!this._ac) this._ac = new AC();
+    if (this._ac.state === 'suspended') this._ac.resume();
+    return this._ac;
+  }
+  tone(f, at, dur, type, vol, f2) {
+    const a = this.ac(); if (!a) return;
+    const t = a.currentTime + (at || 0);
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur * 0.8);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  piano(m, at) { const f = this.hz(m); this.tone(f, at, 1.4, 'triangle', 0.2); this.tone(f * 2, at, 0.5, 'sine', 0.05); }
+  componentWillUnmount() { if (this._ac) this._ac.close(); }
+  fire(k, extra) {
+    this.setState({ ...extra, [k]: false });
+    clearTimeout(this['_t' + k]);
+    this['_t' + k] = setTimeout(() => this.setState({ [k]: true }), 30);
+  }
+  renderVals() {
+    const s = this.state;
+    const pts = [[72,706],[190,702],[262,640],[150,578],[76,500],[190,456],[262,384],[150,324],[86,262],[228,170]];
+    const scale = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76];
+    const current = 5;
+    const stops = pts.map(([x, y], i) => {
+      const done = i < current, cur = i === current, hit = s.tapped === i && s.on;
+      const size = cur ? 60 : 46;
+      return {
+        x: (x - size / 2) + 'px', y: (y - size / 2) + 'px', size: size + 'px', cur,
+        inDelay: (i * 0.06).toFixed(2) + 's',
+        label: done ? '★' : String(i + 1),
+        aria: done ? 'Level ' + (i + 1) + ', done' : cur ? 'Level ' + (i + 1) + ', play now' : 'Level ' + (i + 1) + ', locked',
+        bg: done ? '#FFC940' : cur ? '#FF8A3D' : '#E2D6B4',
+        fg: '#1F3B2A', edge: done ? '#C78A10' : cur ? '#C25A16' : '#BFAF86',
+        ambClass: cur ? 'amb' : '',
+        idle: cur ? 'kp-bob 1.6s ease-in-out infinite' : 'none',
+        anim: hit ? (i > current ? 'kp-wobble .4s ease both' : 'kp-boing .45s cubic-bezier(.3,.7,.4,1) both') : 'none',
+        float: hit && i <= current ? 'kp-float .9s ease-out both' : 'none',
+        tap: () => {
+          if (i > current) { this.tone(300, 0, 0.12, 'square', 0.04, 220); this.tone(260, 0.1, 0.16, 'sine', 0.08, 200); }
+          else this.piano(scale[i]);
+          this.fire('on', { tapped: i });
+        }
+      };
+    });
+    const calls = [
+      () => { this.tone(180, 0, 0.35, 'sawtooth', 0.05, 120); this.tone(90, 0, 0.4, 'sine', 0.15, 70); },
+      () => { this.tone(1300, 0, 0.09, 'sine', 0.1, 1900); this.tone(1500, 0.12, 0.1, 'sine', 0.1, 2200); },
+      () => { this.tone(220, 0, 0.5, 'triangle', 0.15, 520); },
+      () => { [0, 0.12, 0.24].forEach((t, k) => this.tone(600 + k * 150, t, 0.1, 'square', 0.04, 900 + k * 150)); }
+    ];
+    const animals = [
+      { name: 'Leo', mode: 'Find the key', fill: '#FFB547', x: '16px', y: '620px', tilt: '-3deg', delay: '0s' },
+      { name: 'Kiki', mode: 'Read the staff', fill: '#FF6B6B', x: '206px', y: '524px', tilt: '2deg', delay: '-0.8s' },
+      { name: 'Ella', mode: 'Listen', fill: '#B7C4D9', x: '16px', y: '400px', tilt: '-2deg', delay: '-1.6s' },
+      { name: 'Momo', mode: 'Chords', fill: '#C79A6B', x: '24px', y: '150px', tilt: '3deg', delay: '-2.4s' }
+    ].map((a, i) => ({
+      ...a,
+      anim: s.animal === i && s.aOn ? 'kp-boing .45s cubic-bezier(.3,.7,.4,1) both' : 'none',
+      tap: () => { calls[i](); this.fire('aOn', { animal: i }); }
+    }));
+    const on = '#2F6B45';
+    return {
+      stops, animals,
+      fireflies: [
+        { x: '330px', y: '610px', d: '2.2s' }, { x: '40px', y: '560px', d: '3s' }, { x: '210px', y: '760px', d: '2.6s' },
+        { x: '350px', y: '300px', d: '3.4s' }, { x: '180px', y: '120px', d: '2.8s' }
+      ],
+      solBg: s.abc ? 'transparent' : on, solFg: s.abc ? '#1F3B2A' : '#FFFDF6',
+      abcBg: s.abc ? on : 'transparent', abcFg: s.abc ? '#FFFDF6' : '#1F3B2A',
+      pickSol: () => { this.setState({ abc: false }); this.tone(520, 0, 0.12, 'sine', 0.14, 1100); },
+      pickAbc: () => { this.setState({ abc: true }); this.tone(520, 0, 0.12, 'sine', 0.14, 1100); }
+    };
+  }
+}
+</script>
+</body>
+</html>

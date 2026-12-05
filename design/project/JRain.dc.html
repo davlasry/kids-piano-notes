@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fruit drop staff speed game</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3B2A}a:hover{color:#0F2318}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4EEDC; font-family: 'Nunito', system-ui, sans-serif; color: #1F3B2A; display: flex; flex-direction: column; padding: 52px 16px 24px; gap: 12px; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="JMap.dc.html" aria-label="Back to map" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FFFDF6; border-radius: 16px; box-shadow: 0 3px 0 rgba(31,59,42,.18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F3B2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column; line-height: 1.1">
+      <div style="font-size: 22px; font-weight: 900">Fruit parade</div>
+      <div style="font-size: 14px; font-weight: 800; color: #3E7A4F">Catch each fruit before Momo grabs it</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px; background: #FFFDF6; border-radius: 999px; padding: 6px 12px; font-size: 18px; font-weight: 900; box-shadow: 0 3px 0 rgba(31,59,42,.18)">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8" fill="#FF5A5F"></circle><path d="M12 6c0-3 2-4 4-4" stroke="#2F6B45" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+      x7
+    </div>
+  </div>
+
+  <div style="position: relative; background: #FFFDF6; border-radius: 24px; height: 250px; box-shadow: 0 4px 0 rgba(31,59,42,.15), 0 12px 22px rgba(31,59,42,.10); overflow: hidden">
+    <svg width="358" height="250" viewBox="0 0 358 250" role="img" aria-label="Fruits carrying notes slide along the staff toward the catch line">
+      <rect x="60" y="30" width="54" height="170" rx="16" fill="#CFE8B8"></rect>
+      <g stroke="#1F3B2A" stroke-width="2"><line x1="0" y1="80" x2="358" y2="80"></line><line x1="0" y1="96" x2="358" y2="96"></line><line x1="0" y1="112" x2="358" y2="112"></line><line x1="0" y1="128" x2="358" y2="128"></line><line x1="0" y1="144" x2="358" y2="144"></line></g>
+      <text x="4" y="152" font-size="86" font-family="'Noto Music', serif" fill="#1F3B2A">𝄞</text>
+
+      <g>
+        <ellipse cx="88" cy="136" rx="12" ry="9" transform="rotate(-20 88 136)" fill="#3DDC84" stroke="#1F3B2A" stroke-width="2.5"></ellipse>
+        <circle cx="88" cy="112" r="11" fill="#FF5A5F"></circle><path d="M88 101c0-5 3-7 7-7" stroke="#2F6B45" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      <g>
+        <ellipse cx="180" cy="104" rx="12" ry="9" transform="rotate(-20 180 104)" fill="#1F3B2A" stroke="#1F3B2A" stroke-width="2.5"></ellipse>
+        <path d="M168 80 C168 68 192 68 192 80 C192 90 180 94 180 94 C180 94 168 90 168 80 Z" fill="#FFC940"></path>
+      </g>
+      <g>
+        <line x1="256" y1="160" x2="284" y2="160" stroke="#1F3B2A" stroke-width="2"></line>
+        <ellipse cx="270" cy="160" rx="12" ry="9" transform="rotate(-20 270 160)" fill="#1F3B2A" stroke="#1F3B2A" stroke-width="2.5"></ellipse>
+        <circle cx="270" cy="134" r="11" fill="#9B5DE5"></circle><circle cx="262" cy="128" r="7" fill="#9B5DE5"></circle>
+      </g>
+      <g>
+        <ellipse cx="344" cy="88" rx="12" ry="9" transform="rotate(-20 344 88)" fill="#1F3B2A" stroke="#1F3B2A" stroke-width="2.5"></ellipse>
+      </g>
+
+      <g transform="translate(18 188)">
+        <circle cx="22" cy="24" r="22" fill="#C79A6B"></circle><circle cx="22" cy="28" r="14" fill="#F1D3B0"></circle>
+        <circle cx="16" cy="24" r="3" fill="#1F3B2A"></circle><circle cx="28" cy="24" r="3" fill="#1F3B2A"></circle>
+        <circle cx="2" cy="20" r="8" fill="#C79A6B"></circle><circle cx="42" cy="20" r="8" fill="#C79A6B"></circle>
+      </g>
+      <text x="124" y="232" font-size="15" font-weight="800" font-family="Nunito, sans-serif" fill="#3E7A4F">← catch zone</text>
+    </svg>
+  </div>
+
+  <div style="display: flex; gap: 8px">
+    <div style="flex: 1; background: #DFF3D8; border-radius: 16px; padding: 10px 12px; font-size: 15px; font-weight: 800; line-height: 1.3">Notes slide in slowly. Speed grows only after 5 catches in a row.</div>
+    <div style="flex: 1; background: #FFE9A8; border-radius: 16px; padding: 10px 12px; font-size: 15px; font-weight: 800; line-height: 1.3">Miss? The fruit rolls back. No lives, no game over.</div>
+  </div>
+
+  <div style="flex: 1"></div>
+  <div style="position: relative; height: 200px; background: #3E7A4F; border-radius: 22px; padding: 10px 6px 6px; box-sizing: border-box; box-shadow: 0 8px 0 #285638">
+    <div style="display: flex; gap: 4px; height: 100%">
+      <sc-for list="{{keys}}" as="k" hint-placeholder-count="7">
+        <button aria-label="{{k.name}}" style="font: inherit; flex: 1; min-width: 0; height: 100%; background: {{k.bg}}; border: 0; border-radius: 0 0 14px 14px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 0 12px; color: #1F3B2A; box-shadow: inset 0 -6px 0 rgba(31,59,42,.12)">
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: {{k.dot}}"></div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="position: absolute; top: 10px; left: 6px; right: 6px; height: 106px; pointer-events: none">
+      <div style="position: absolute; left: 10.3%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+      <div style="position: absolute; left: 24.6%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+      <div style="position: absolute; left: 53.2%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+      <div style="position: absolute; left: 67.5%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+      <div style="position: absolute; left: 81.8%; width: 7%; height: 100%; background: #1F3B2A; border-radius: 0 0 6px 6px"></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const N = [['Do','C','#FF5A5F'],['Re','D','#FF9F1C'],['Mi','E','#FFD23F'],['Fa','F','#3DDC84'],['Sol','G','#2EC4B6'],['La','A','#4D96FF'],['Si','B','#9B5DE5']];
+    return { keys: N.map((n, i) => ({ name: n[0] + ' ' + n[1], dot: n[2], bg: i === 3 ? '#DFF3D8' : '#FFFDF6' })) };
+  }
+}
+</script>
+</body>
+</html>

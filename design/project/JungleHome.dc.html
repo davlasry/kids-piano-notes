@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper Jungle home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3B2A}a:hover{color:#0F2318}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #DFF3D8; font-family: 'Nunito', system-ui, sans-serif; color: #1F3B2A; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div aria-hidden="true" style="position: absolute; left: -60px; right: -60px; top: 470px; height: 420px; background: #A8DB8F; border-radius: 50% 50% 0 0; box-shadow: 0 -6px 0 rgba(31,59,42,0.08)"></div>
+  <div aria-hidden="true" style="position: absolute; left: -120px; width: 380px; top: 600px; height: 320px; background: #6FBF73; border-radius: 50% 50% 0 0; box-shadow: 0 -6px 0 rgba(31,59,42,0.10)"></div>
+  <div aria-hidden="true" style="position: absolute; right: -100px; width: 340px; top: 660px; height: 260px; background: #3E9A5A; border-radius: 50% 50% 0 0; box-shadow: 0 -6px 0 rgba(31,59,42,0.12)"></div>
+  <div aria-hidden="true" style="position: absolute; right: 30px; top: 120px; width: 70px; height: 70px; border-radius: 50%; background: #FFD23F; box-shadow: 0 6px 0 rgba(31,59,42,0.12)"></div>
+
+  <div style="position: relative; padding: 56px 20px 0; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 16px; font-weight: 800; color: #3E7A4F">Hi Noa!</div>
+    <div style="font-size: 34px; font-weight: 900; line-height: 1.1">Who is hungry<br>for music today?</div>
+  </div>
+
+  <div style="position: relative; flex: 1; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <sc-for list="{{animals}}" as="a" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 14px; background: #FFFDF6; border-radius: 22px; padding: 12px 14px; box-shadow: 0 6px 0 rgba(31,59,42,0.15), 0 14px 24px rgba(31,59,42,0.10); margin-left: {{a.indent}}">
+        <div style="width: 60px; height: 60px; border-radius: 50%; background: {{a.fill}}; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: inset 0 -5px 0 rgba(0,0,0,0.12)">
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: #1F3B2A"></div>
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: #1F3B2A"></div>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column">
+          <div style="font-size: 20px; font-weight: 900">{{a.name}}</div>
+          <div style="font-size: 15px; font-weight: 700; color: #3E7A4F">{{a.skill}}</div>
+        </div>
+        <div style="font-size: 15px; font-weight: 800; color: #1F3B2A">{{a.stars}}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: relative; padding: 0 20px 28px">
+    <a href="JunglePlay.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 68px; border-radius: 24px; background: #FF8A3D; color: #1F3B2A; text-decoration: none; font-size: 28px; font-weight: 900; box-shadow: 0 7px 0 #C25A16">Feed Leo the lion</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      animals: [
+        { name: 'Leo the lion', skill: 'Find the key', fill: '#FFB547', stars: '3 / 3', indent: '0px' },
+        { name: 'Ella the elephant', skill: 'Listen & pick', fill: '#B7C4D9', stars: '2 / 3', indent: '28px' },
+        { name: 'Kiki the parrot', skill: 'Read the staff', fill: '#FF6B6B', stars: '0 / 3', indent: '0px' },
+        { name: 'Momo the monkey', skill: 'Chords', fill: '#C79A6B', stars: 'locked', indent: '28px' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
