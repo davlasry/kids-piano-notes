@@ -64,7 +64,8 @@ export const EVENTS: Record<GameEvent, EventSpec> = {
     },
     haptic: 10,
   },
-  chordComplete: { anim: 'hearts', sound: () => audio.sfx('strum'), haptic: 20 },
+  // Silent: the mode strums the real chord notes (FxPayload has no chord pitches; sfx 'strum' is always major).
+  chordComplete: { anim: 'hearts', sound: none, haptic: 20 },
   starEarned: { anim: 'starTo', sound: (p) => audio.sfx('ding', { step: p.step ?? 0 }), haptic: null },
   sessionEnd: {
     anim: 'confetti',

@@ -1,0 +1,47 @@
+/* Shell screen keyframes, ported from JTitle / JMap / JReward (kp-* → shell-<board>-*). Boards define same-named
+   keyframes differently, so each keeps its own copy. */
+
+/* JTitle */
+@keyframes shell-title-pop{0%{transform:scale(.3);opacity:0}55%{transform:scale(1.18);opacity:1}75%{transform:scale(.94)}100%{transform:scale(1);opacity:1}}
+@keyframes shell-title-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shell-title-boing{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.2,.8)}50%{transform:translateY(-24px) scale(.9,1.12)}80%{transform:translateY(0) scale(1.1,.9)}100%{transform:translateY(0) scale(1)}}
+@keyframes shell-title-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes shell-title-spin{to{transform:rotate(360deg)}}
+@keyframes shell-title-peek{0%,30%,100%{transform:translateY(90px)}40%,85%{transform:translateY(0)}}
+@keyframes shell-title-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes shell-title-float{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}100%{transform:translateY(-70px) rotate(14deg);opacity:0}}
+@keyframes shell-title-in{0%{transform:translateY(-40px) rotate(0);opacity:0}100%{opacity:1}}
+
+/* JMap */
+@keyframes shell-map-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes shell-map-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes shell-map-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes shell-map-dash{to{stroke-dashoffset:-26}}
+@keyframes shell-map-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+@keyframes shell-map-boing{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.2,.8)}50%{transform:translateY(-16px) scale(.9,1.12)}80%{transform:translateY(0) scale(1.08,.92)}100%{transform:translateY(0) scale(1)}}
+@keyframes shell-map-wobble{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-6px) rotate(-6deg)}40%{transform:translateX(5px) rotate(5deg)}60%{transform:translateX(-3px) rotate(-3deg)}80%{transform:translateX(2px) rotate(1deg)}}
+@keyframes shell-map-float{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}100%{transform:translateY(-50px) rotate(14deg);opacity:0}}
+@keyframes shell-map-in{0%{transform:translateY(20px) scale(.9);opacity:0}100%{opacity:1}}
+/* DELIGHT "level unlock": stop pops in; "new animal": signpost walks on and waves. */
+@keyframes shell-map-unlock{0%{transform:scale(.2);opacity:0}55%{transform:scale(1.25,.8);opacity:1}75%{transform:scale(.92,1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes shell-map-walkon{0%{transform:translateX(-120px);opacity:0}20%{opacity:1}70%{transform:translateX(0) rotate(0)}80%{transform:rotate(-6deg)}90%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+
+/* JReward */
+@keyframes shell-reward-pop{0%{transform:scale(.3);opacity:0}55%{transform:scale(1.18);opacity:1}75%{transform:scale(.94)}100%{transform:scale(1);opacity:1}}
+@keyframes shell-reward-stamp{0%{transform:scale(2.6) rotate(-25deg);opacity:0}55%{transform:scale(.88) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes shell-reward-spin{to{transform:rotate(360deg)}}
+@keyframes shell-reward-in{0%{transform:translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes shell-reward-invite{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-4deg)}82%{transform:rotate(4deg)}88%{transform:rotate(-2deg)}94%{transform:rotate(1deg)}}
+@keyframes shell-reward-peel{0%{transform:rotate(0) translate(0,0);opacity:1}40%{transform:rotate(-18deg) translate(-6px,-20px);opacity:1}100%{transform:rotate(-70deg) translate(-40px,-260px);opacity:0}}
+@keyframes shell-reward-shine{0%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(260%) skewX(-20deg)}}
+@keyframes shell-reward-bounce{0%{transform:scale(.4) rotate(-20deg);opacity:0}50%{transform:scale(1.15) rotate(6deg);opacity:1}70%{transform:scale(.95) rotate(-3deg)}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+@keyframes shell-reward-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shell-reward-twinkle{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1.1);opacity:1}}
+@keyframes shell-reward-dim{0%{opacity:1}100%{opacity:0}}
+
+/* Settings gate */
+@keyframes shell-fade-in{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+
+.shell-hit { position: absolute; inset: -6px; border-radius: 50%; }
+.shell-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; }
+.shell-scroll::-webkit-scrollbar { display: none; }

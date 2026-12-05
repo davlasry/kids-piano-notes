@@ -1,0 +1,22 @@
+/* JRain: the catchable fruit's key takes the board's #DFF3D8 tint (Keyboard has no per-key background prop). */
+.fp[data-tint='C4'] .ui-key[data-pitch='C4'],
+.fp[data-tint='D4'] .ui-key[data-pitch='D4'],
+.fp[data-tint='E4'] .ui-key[data-pitch='E4'],
+.fp[data-tint='F4'] .ui-key[data-pitch='F4'],
+.fp[data-tint='G4'] .ui-key[data-pitch='G4'],
+.fp[data-tint='A4'] .ui-key[data-pitch='A4'],
+.fp[data-tint='B4'] .ui-key[data-pitch='B4'] {
+  background: #dff3d8 !important;
+}
+
+@keyframes fp-bump {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

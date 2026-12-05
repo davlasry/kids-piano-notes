@@ -1,11 +1,42 @@
-// Route → screen switch. Owned by the Shell agent (adds leaf-wipe transition).
 import type { Route } from '../state/nav';
 import { modeScreens } from '../modes/registry';
+import { LeafWipe } from '../fx';
+import { TitleScreen } from './TitleScreen';
+import { MapScreen } from './MapScreen';
+import { RewardScreen } from './RewardScreen';
+import { StickerBookScreen } from './StickerBookScreen';
+import { SettingsScreen } from './SettingsScreen';
 
-export function Screen({ route }: { route: Route }) {
-  if (route.name === 'play') {
-    const Mode = modeScreens[route.mode];
-    return <Mode level={route.level} />;
+export function routeKey(route: Route): string {
+  if (route.name === 'play') return `play:${route.mode}:${route.level}`;
+  if (route.name === 'reward') return `reward:${route.result.mode}:${route.result.level}`;
+  return route.name;
+}
+
+function RouteView({ route, onAudioUnlocked }: { route: Route; onAudioUnlocked?: () => void }) {
+  switch (route.name) {
+    case 'title':
+      return <TitleScreen onUnlocked={onAudioUnlocked} />;
+    case 'map':
+      return <MapScreen />;
+    case 'stickers':
+      return <StickerBookScreen />;
+    case 'settings':
+      return <SettingsScreen />;
+    case 'reward':
+      return <RewardScreen result={route.result} />;
+    case 'play': {
+      const Mode = modeScreens[route.mode];
+      return <Mode level={route.level} />;
+    }
   }
-  return <div style={{ padding: 24 }}>Screen: {route.name}</div>;
+}
+
+export function Screen({ route, onAudioUnlocked }: { route: Route; onAudioUnlocked?: () => void }) {
+  const key = routeKey(route);
+  return (
+    <LeafWipe routeKey={key}>
+      <RouteView key={key} route={route} onAudioUnlocked={onAudioUnlocked} />
+    </LeafWipe>
+  );
 }

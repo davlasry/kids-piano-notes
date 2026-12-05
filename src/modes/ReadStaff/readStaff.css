@@ -1,0 +1,5 @@
+/* JStaff keyframes (kp-* → rs-*). */
+@keyframes rs-chirp{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+@keyframes rs-tilt{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}70%{transform:rotate(6deg)}}
+@keyframes rs-fade{0%{opacity:0}100%{opacity:1}}
+@keyframes rs-stamp{0%{transform:scale(2.6) rotate(-25deg);opacity:0}55%{transform:scale(.88) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
