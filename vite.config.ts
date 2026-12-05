@@ -2,10 +2,11 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// Base path is overridable so GitHub Pages (/repo-name/) and Vercel (/) both work.
-const base = process.env.BASE_PATH ?? '/';
+export default defineConfig(({ command }) => {
+// GitHub Pages serves the project at /<repo>/; BASE_PATH=/ for local preview builds (e2e).
+const base = process.env.BASE_PATH ?? (command === 'build' ? '/kids-piano-notes/' : '/');
 
-export default defineConfig({
+return {
   base,
   plugins: [
     react(),
@@ -51,4 +52,5 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}', 'tests/unit/**/*.test.{ts,tsx}'],
   },
+};
 });

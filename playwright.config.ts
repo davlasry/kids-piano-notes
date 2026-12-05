@@ -9,5 +9,5 @@ export default defineConfig({
   use: { baseURL: external ?? 'http://localhost:4173', ...devices['Pixel 7'], channel: 'chrome' },
   webServer: external
     ? undefined
-    : { command: 'npm run build && npx vite preview --port 4173 --strictPort', port: 4173, reuseExistingServer: true, timeout: 120_000 },
+    : { command: 'BASE_PATH=/ npm run build && npx vite preview --port 4173 --strictPort', port: 4173, reuseExistingServer: true, timeout: 120_000 },
 });
