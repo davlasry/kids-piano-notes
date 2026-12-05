@@ -45,6 +45,18 @@ class Engine implements AudioApi {
   private voiceSource: AudioBufferSourceNode | null = null;
   private voiceRequest = 0;
 
+  /**
+   * Creating the (suspended) AudioContext costs hundreds of ms on phones. Doing it while idle keeps the
+   * first tap instant; the gesture then only resumes it.
+   */
+  prewarm(): void {
+    try {
+      if (!this.g) Tone.getContext();
+    } catch {
+      // ignore: unlock() will retry inside the gesture
+    }
+  }
+
   unlock(): Promise<void> {
     try {
       if (this.g) {

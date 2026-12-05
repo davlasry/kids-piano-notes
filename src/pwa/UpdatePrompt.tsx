@@ -1,4 +1,3 @@
-/// <reference types="vite-plugin-pwa/react" />
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
 /** Paper toast at the bottom when a new service worker is waiting. Tapping it activates the update and reloads. */

@@ -15,3 +15,10 @@ export const audio: AudioApi = {
   applySettings: (s) => engine.applySettings(s),
 };
 export type * from './types';
+
+/** Call once after first paint (not in a gesture) to move AudioContext creation off the first tap. */
+export function prewarmAudio(): void {
+  const run = () => engine.prewarm();
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 1500 });
+  else setTimeout(run, 300);
+}

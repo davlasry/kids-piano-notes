@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Route } from '../state/nav';
 import { modeScreens } from '../modes/registry';
 import { LeafWipe } from '../fx';
@@ -27,7 +28,11 @@ function RouteView({ route, onAudioUnlocked }: { route: Route; onAudioUnlocked?:
       return <RewardScreen result={route.result} />;
     case 'play': {
       const Mode = modeScreens[route.mode];
-      return <Mode level={route.level} />;
+      return (
+        <Suspense fallback={<div style={{ position: 'absolute', inset: 0, background: 'var(--ground)' }} />}>
+          <Mode level={route.level} />
+        </Suspense>
+      );
     }
   }
 }
