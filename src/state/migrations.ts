@@ -1,4 +1,5 @@
 import type { ModeId } from '../core/types';
+import { detectLang, isLang } from '../i18n';
 import type { LevelProgress, Progress, Settings } from './types';
 
 export const STORE_VERSION = 1;
@@ -15,6 +16,7 @@ export const DEFAULT_SETTINGS: Settings = {
   haptics: true,
   reduceMotion: null,
   lastClef: 'treble',
+  lang: detectLang(),
 };
 
 export function emptyProgress(): Progress {
@@ -41,6 +43,7 @@ function sanitizeSettings(raw: unknown): Settings {
     haptics: bool('haptics'),
     reduceMotion: typeof s.reduceMotion === 'boolean' ? s.reduceMotion : null,
     lastClef: s.lastClef === 'bass' ? 'bass' : 'treble',
+    lang: isLang(s.lang) ? s.lang : d.lang,
   };
 }
 

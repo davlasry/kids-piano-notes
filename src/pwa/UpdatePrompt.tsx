@@ -1,4 +1,5 @@
 import { useRegisterSW } from 'virtual:pwa-register/react';
+import { t } from '../i18n';
 
 /** Paper toast at the bottom when a new service worker is waiting. Tapping it activates the update and reloads. */
 export function UpdatePrompt() {
@@ -23,7 +24,7 @@ export function UpdatePrompt() {
         <path d="M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20 Z" fill="#8CC77A" />
         <path d="M4 20 L14 10" stroke="#2F6B45" strokeWidth={2.2} strokeLinecap="round" />
       </svg>
-      New jungle ready! Tap to update
+      {t('pwa.update')}
     </button>
   );
 }

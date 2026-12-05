@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { LANG_FLAG, t, tn, type Lang } from '../i18n';
 import { AnimalAvatar, Butterfly, Firefly } from '../characters';
 import { currentStop, isModeUnlocked, JOURNEY, MODE_ORDER, pendingUnlockCelebrations, SIGNPOSTS } from '../core/journey';
 import { pitch, type Pitch } from '../core/notes';
 import type { ModeId } from '../core/types';
+import { audio } from '../audio';
 import { useFx } from '../fx';
 import { useNav } from '../state/nav';
 import { useGameStore } from '../state/store';
@@ -10,6 +12,16 @@ import { CtaButton, PillToggle } from '../ui';
 import { MAP_POINTS, mapFit, mapWindow, stopKind, type StopKind } from './mapLayout';
 import { useBox } from './useBox';
 import './screens.css';
+
+// Kids switch between their two languages from the map; English stays in grown-up settings.
+const KID_LANGS: readonly Lang[] = ['he', 'fr'];
+
+const SIGNPOST_SAY: Partial<Record<ModeId, string>> = {
+  findKey: 'say.feedLeo',
+  readStaff: 'say.feedKiki',
+  echo: 'say.kikiWillSing',
+  chordPicnic: 'say.picnicTime',
+};
 
 const PATH_D =
   'M72 706 C200 704 300 690 290 640 C280 580 90 590 100 520 C110 450 300 470 290 400 C280 330 100 350 110 280 C120 220 260 230 260 180';
@@ -38,8 +50,8 @@ export function MapScreen() {
   const fx = useFx();
   const go = useNav((s) => s.go);
   const progress = useGameStore((s) => s.progress);
-  const notation = useGameStore((s) => s.settings.notation);
-  const { setNotation, markUnlockCelebrated } = useGameStore((s) => s.actions);
+  const lang = useGameStore((s) => s.settings.lang);
+  const { setSetting, markUnlockCelebrated } = useGameStore((s) => s.actions);
   const [rootRef, box] = useBox<HTMLDivElement>();
   const fit = mapFit(box.w, box.h);
 
@@ -114,7 +126,7 @@ export function MapScreen() {
   return (
     <div
       ref={rootRef}
-      style={{ position: 'relative', width: '100%', height: '100%', background: '#F4EEDC', fontFamily: "'Nunito', system-ui, sans-serif", color: '#1F3B2A', overflow: 'hidden' }}
+      style={{ position: 'relative', width: '100%', height: '100%', background: '#F4EEDC', fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif", color: '#1F3B2A', overflow: 'hidden' }}
     >
       <svg aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="none" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
         <path d="M-20 0 H410 V150 C320 190 250 120 170 160 C90 200 40 150 -20 190 Z" fill="#CFE8B8" />
@@ -218,10 +230,12 @@ export function MapScreen() {
                 <button
                   type="button"
                   className="ui-btn"
-                  aria-label={`${sp.name}: ${sp.label}`}
+                  aria-label={`${t(`name.${sp.animal}`)}: ${t(`skill.${sp.mode}`)}`}
                   data-locked={unlocked ? undefined : ''}
                   onClick={() => {
                     fx.emit('characterTap', { animal: sp.animal });
+                    const say = SIGNPOST_SAY[sp.mode];
+                    if (say) audio.voice(say);
                     setAnimalTap((a) => ({ k, n: (a?.n ?? 0) + 1 }));
                   }}
                   style={{
@@ -234,11 +248,11 @@ export function MapScreen() {
                     key={boing ? animalTap.n : 0}
                     style={{ transformOrigin: '50% 100%', animation: boing ? 'shell-map-boing .45s cubic-bezier(.3,.7,.4,1) both' : 'none', filter: unlocked ? undefined : 'saturate(.35)' }}
                   >
-                    <AnimalAvatar animal={sp.animal} size={40} aria-label={sp.name} />
+                    <AnimalAvatar animal={sp.animal} size={40} aria-label={t(`name.${sp.animal}`)} />
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-                    <div style={{ fontSize: 15, fontWeight: 900 }}>{sp.name}</div>
-                    <div style={{ fontSize: 13, fontWeight: 800, color: '#3E7A4F' }}>{sp.label}</div>
+                    <div style={{ fontSize: 15, fontWeight: 900 }}>{t(`name.${sp.animal}`)}</div>
+                    <div style={{ fontSize: 13, fontWeight: 800, color: '#3E7A4F' }}>{t(`skill.${sp.mode}`)}</div>
                   </div>
                 </button>
               </div>
@@ -251,7 +265,7 @@ export function MapScreen() {
         <button
           type="button"
           className="ui-btn"
-          aria-label={`Sticker book, ${stickers} stickers`}
+          aria-label={t('map.stickerBookAria', { n: stickers })}
           onClick={() => go({ name: 'stickers' })}
           style={{
             font: 'inherit', display: 'flex', alignItems: 'center', gap: 8, background: '#FFFDF6', border: 0, borderRadius: 999, padding: '6px 14px 6px 8px',
@@ -264,19 +278,16 @@ export function MapScreen() {
             </svg>
           </div>
           <span aria-hidden="true" style={{ position: 'absolute', inset: '-3px 0' }} />
-          {stickers} {stickers === 1 ? 'sticker' : 'stickers'}
+          {tn('map.stickers', stickers)}
         </button>
         <PillToggle
           compact
-          ariaLabel="Note names"
-          value={notation}
-          options={[
-            { value: 'solfege', label: 'Do Re Mi' },
-            { value: 'letters', label: 'C D E' },
-          ]}
+          ariaLabel={t('lang.pick')}
+          value={lang}
+          options={KID_LANGS.map((l) => ({ value: l, label: <span style={{ fontSize: 22, lineHeight: 1 }}>{LANG_FLAG[l]}</span> }))}
           onChange={(v) => {
-            if (v === notation) return;
-            setNotation(v);
+            if (v === lang) return;
+            setSetting('lang', v);
             fx.emit('toggle');
           }}
           style={{ flexShrink: 0 }}
@@ -286,7 +297,7 @@ export function MapScreen() {
       <button
         type="button"
         className="ui-btn"
-        aria-label="Grown-ups: settings"
+        aria-label={t('map.settingsAria')}
         onClick={() => go({ name: 'settings' })}
         style={{
           position: 'absolute', right: 8, bottom: fit.ctaBottom + 75 + 4, width: 48, height: 48, border: 0, padding: 0, background: 'transparent',
@@ -305,7 +316,7 @@ export function MapScreen() {
         onClick={() => startStop(ctaIndex)}
         style={{ position: 'absolute', left: 20, right: 20, bottom: fit.ctaBottom }}
       >
-        Play level {ctaIndex + 1}
+        {t('map.playLevel', { n: ctaIndex + 1 })}
       </CtaButton>
     </div>
   );

@@ -221,7 +221,7 @@ export default function FxKit() {
   };
 
   const board = (
-    <div style={{ width: 880, height: 844, boxSizing: 'border-box', background: '#F4EEDC', fontFamily: "'Nunito', system-ui, sans-serif", color: ink, position: 'relative', overflow: 'hidden', padding: 32, display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div style={{ width: 880, height: 844, boxSizing: 'border-box', background: '#F4EEDC', fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif", color: ink, position: 'relative', overflow: 'hidden', padding: 32, display: 'flex', flexDirection: 'column', gap: 18 }}>
       <svg aria-hidden="true" width="260" height="200" viewBox="0 0 260 200" style={{ position: 'absolute', right: -20, top: -20 }}>
         <path d="M260 0 V170 C200 190 150 130 110 110 C70 90 40 60 30 0 Z" fill="#CFE8B8" />
         <g className="amb" style={{ transformOrigin: '230px 20px', animation: 'fxk-sway 5s ease-in-out infinite' }}>
@@ -319,7 +319,7 @@ export default function FxKit() {
 function Controls({ reduced, setting }: { reduced: boolean; setting: boolean | null }) {
   const opts: [string, boolean | null][] = [['OS', null], ['On', true], ['Off', false]];
   return (
-    <div style={{ width: 880, padding: '12px 32px 32px', boxSizing: 'border-box', fontFamily: "'Nunito', system-ui, sans-serif", fontWeight: 800, fontSize: 14, display: 'flex', gap: 8, alignItems: 'center' }}>
+    <div style={{ width: 880, padding: '12px 32px 32px', boxSizing: 'border-box', fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif", fontWeight: 800, fontSize: 14, display: 'flex', gap: 8, alignItems: 'center' }}>
       <span>Reduce motion ({reduced ? 'active' : 'off'}):</span>
       {opts.map(([label, v]) => (
         <button key={label} className="fxk-btn" onClick={() => setReduceMotionSetting(v)} style={{ minHeight: 48, padding: '0 16px', border: 0, borderRadius: 999, fontWeight: 900, background: setting === v ? '#CFE8B8' : '#FFFDF6', boxShadow: '0 2px 0 rgba(31,59,42,.18)' }}>
@@ -335,7 +335,7 @@ function WipeDemo() {
   const [screen, setScreen] = useState(0);
   const bg = ['#CFE8B8', '#FFE9A8'];
   return (
-    <div style={{ padding: '0 32px 48px', fontFamily: "'Nunito', system-ui, sans-serif" }}>
+    <div style={{ padding: '0 32px 48px', fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif" }}>
       <button data-testid="wipe" className="fxk-btn" onClick={() => setScreen((s) => 1 - s)} style={{ minHeight: 48, padding: '0 16px', border: 0, borderRadius: 999, fontWeight: 900, background: '#FFFDF6', boxShadow: '0 2px 0 rgba(31,59,42,.18)', marginBottom: 12 }}>
         Leaf wipe →
       </button>

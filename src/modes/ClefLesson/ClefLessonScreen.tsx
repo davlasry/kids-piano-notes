@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { solfegeName, t } from '../../i18n';
 import { audio } from '../../audio';
 import { getLevel } from '../../core/levels';
 import { noteOf, type Pitch } from '../../core/notes';
@@ -146,7 +147,7 @@ export function ClefLessonScreen({ level }: ModeScreenProps) {
 
   return (
     <Stage gap={14}>
-      <ScreenHeader title="Meet the clefs" titleSize={26} onBack={() => go({ name: 'map' })} />
+      <ScreenHeader say="say.meetTheClefs" title={t('mode.clefs')} titleSize={26} onBack={() => go({ name: 'map' })} />
 
       <div ref={fit.outer} style={{ flex: 1, minHeight: 0, position: 'relative' }}>
         <div
@@ -164,10 +165,10 @@ export function ClefLessonScreen({ level }: ModeScreenProps) {
             <StaffCard
               {...cardProps('G4')}
               rotate={-1}
-              title="Sol clef"
-              chip="High notes · birds"
+              title={t('clefs.sol')}
+              chip={t('clefs.high')}
               chipBg="#CFE8B8"
-              ariaLabel="Treble clef curling around the Sol line"
+              ariaLabel={t('clefs.solAria')}
               bandY={66}
               noteY={72}
               glyph={
@@ -175,11 +176,9 @@ export function ClefLessonScreen({ level }: ModeScreenProps) {
                   𝄞
                 </text>
               }
-              arrow="← Sol lives here"
+              arrow={t('clefs.solHere')}
               caption={
-                <>
-                  It's a snail that curls around the <b>Sol</b> line.
-                </>
+<WithNote text={t('clefs.snail')} note={solfegeName('G')} />
               }
               testId={`clef-card-${order('G4')}`}
             />
@@ -188,10 +187,10 @@ export function ClefLessonScreen({ level }: ModeScreenProps) {
             <StaffCard
               {...cardProps('F3')}
               rotate={1}
-              title="Fa clef"
-              chip="Low notes · elephants"
+              title={t('clefs.fa')}
+              chip={t('clefs.low')}
               chipBg="#E2D6B4"
-              ariaLabel="Bass clef with two dots around the Fa line"
+              ariaLabel={t('clefs.faAria')}
               bandY={34}
               noteY={40}
               glyph={
@@ -199,11 +198,9 @@ export function ClefLessonScreen({ level }: ModeScreenProps) {
                   𝄢
                 </text>
               }
-              arrow="← Fa lives here"
+              arrow={t('clefs.faHere')}
               caption={
-                <>
-                  Its two dots give the <b>Fa</b> line a big hug.
-                </>
+<WithNote text={t('clefs.hug')} note={solfegeName('F')} />
               }
               testId={`clef-card-${order('F3')}`}
             />
@@ -224,10 +221,10 @@ export function ClefLessonScreen({ level }: ModeScreenProps) {
           size="lg"
           breathing={done}
           onClick={onCta}
-          ariaLabel="Try it with Kiki"
+          ariaLabel={t('clefs.try')}
           style={done ? undefined : { opacity: 0.6 }}
         >
-          <span data-testid="clefs-cta">Try it with Kiki</span>
+          <span data-testid="clefs-cta">{t('clefs.try')}</span>
         </CtaButton>
       </div>
     </Stage>
@@ -248,7 +245,7 @@ interface StepProps {
 
 function stepLabel(p: Pitch, met: boolean, active: boolean): string {
   const n = noteOf(p);
-  return `${n.solfege} ${n.letter}${met ? ', met' : active ? ', tap me' : ''}`;
+  return `${solfegeName(n.id)} ${n.letter}${met ? `, ${t('clefs.met')}` : active ? `, ${t('clefs.tapMe')}` : ''}`;
 }
 
 function StaffCard({
@@ -403,8 +400,8 @@ function TreeCard({ pitch, active, met, bounce, reduced, onTap, noteRef, testId 
         </g>
       </svg>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-        <div style={{ fontSize: 20, fontWeight: 900 }}>Do is the home tree</div>
-        <div style={{ fontSize: 15, fontWeight: 700, color: '#DFF3D8' }}>Middle Do sits right between both clefs.</div>
+        <div style={{ fontSize: 20, fontWeight: 900 }}>{t('clefs.homeTree', { do: solfegeName('C') })}</div>
+        <div style={{ fontSize: 15, fontWeight: 700, color: '#DFF3D8' }}>{t('clefs.middleDo', { do: solfegeName('C') })}</div>
       </div>
       {met && <MetSticker color={color} reduced={reduced} />}
     </button>
@@ -438,5 +435,16 @@ function MetSticker({ color, reduced }: { color: string; reduced: boolean }) {
         <path d="M5 12.5l4.5 4.5L19 7.5" />
       </svg>
     </div>
+  );
+}
+
+function WithNote({ text, note }: { text: string; note: string }) {
+  const [pre, post] = text.split('{note}');
+  return (
+    <>
+      {pre}
+      <b>{note}</b>
+      {post}
+    </>
   );
 }

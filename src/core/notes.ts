@@ -1,3 +1,5 @@
+import { solfegeName } from '../i18n';
+
 export const NOTE_IDS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'] as const;
 export type NoteId = (typeof NOTE_IDS)[number];
 
@@ -59,11 +61,11 @@ export function noteName(id: NoteId, notation: Notation): string {
   const n = NOTES[id];
   switch (notation) {
     case 'solfege':
-      return n.solfege;
+      return solfegeName(id);
     case 'letters':
       return n.letter;
     case 'both':
-      return `${n.solfege} ${n.letter}`;
+      return `${solfegeName(id)} ${n.letter}`;
     case 'hidden':
       return '';
   }

@@ -1,5 +1,7 @@
 import { AnimalAvatar } from '../characters';
-import { MODE_INFO, nextLockedMode } from '../core/journey';
+import { useSayOnMount } from '../audio/useSay';
+import { t, tn } from '../i18n';
+import { nextLockedMode } from '../core/journey';
 import { STICKERS, STICKER_TOTAL, stickerLabel, type Sticker } from '../core/stickers';
 import { useNav } from '../state/nav';
 import { useGameStore } from '../state/store';
@@ -10,7 +12,7 @@ const TILTS = ['-3deg', '2deg', '-1deg', '3deg', '-2deg', '1deg', '2deg', '-3deg
 
 /** Sticker face: animals draw their avatar, others a colored circle with a Noto Music glyph (JStickers). */
 export function StickerFace({ sticker, size = 54, glyphSize = 30 }: { sticker: Sticker; size?: number; glyphSize?: number }) {
-  if (sticker.animal) return <AnimalAvatar animal={sticker.animal} size={size} aria-label={sticker.label} />;
+  if (sticker.animal) return <AnimalAvatar animal={sticker.animal} size={size} aria-label={t(`name.${sticker.animal}`)} />;
   return (
     <div
       aria-hidden="true"
@@ -25,6 +27,7 @@ export function StickerFace({ sticker, size = 54, glyphSize = 30 }: { sticker: S
 }
 
 export function StickerBookScreen() {
+  useSayOnMount('say.stickerBook');
   const go = useNav((s) => s.go);
   const progress = useGameStore((s) => s.progress);
   const notation = useGameStore((s) => s.settings.notation);
@@ -34,13 +37,13 @@ export function StickerBookScreen() {
   return (
     <div
       style={{
-        width: '100%', height: '100%', boxSizing: 'border-box', background: '#2F6B45', fontFamily: "'Nunito', system-ui, sans-serif", color: '#1F3B2A',
+        width: '100%', height: '100%', boxSizing: 'border-box', background: '#2F6B45', fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif", color: '#1F3B2A',
         display: 'flex', flexDirection: 'column', padding: 'clamp(16px, 6.2dvh, 52px) 14px clamp(14px, 2.8dvh, 24px)', gap: 14, overflow: 'hidden',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="back" ariaLabel="Back to map" onClick={() => go({ name: 'map' })} style={{ boxShadow: 'none' }} />
-        <div style={{ fontSize: 26, fontWeight: 900, color: '#FFFDF6' }}>My sticker book</div>
+        <IconButton icon="back" ariaLabel={t('back.map')} onClick={() => go({ name: 'map' })} style={{ boxShadow: 'none' }} />
+        <div style={{ fontSize: 26, fontWeight: 900, color: '#FFFDF6' }}>{t('book.title')}</div>
       </div>
 
       <div
@@ -50,7 +53,7 @@ export function StickerBookScreen() {
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <div style={{ fontSize: 20, fontWeight: 900 }}>Jungle friends</div>
+          <div style={{ fontSize: 20, fontWeight: 900 }}>{t('book.friends')}</div>
           <div data-testid="sticker-count" style={{ fontSize: 15, fontWeight: 800, color: '#3E7A4F' }}>
             {owned.size} of {STICKER_TOTAL}
           </div>
@@ -86,10 +89,10 @@ export function StickerBookScreen() {
           <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.25 }}>
             {next ? (
               <>
-                {next.starsNeeded} more {next.starsNeeded === 1 ? 'star' : 'stars'} to open the <b>{MODE_INFO[next.mode].title}</b>
+                {tn('book.more', next.starsNeeded)} <b>{t(`mode.${next.mode}`)}</b>
               </>
             ) : (
-              'The whole jungle is open!'
+              t('book.allOpen')
             )}
           </div>
         </div>

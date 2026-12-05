@@ -1,3 +1,4 @@
+import { solfegeName } from '../i18n';
 import { NOTES, noteName, type Notation, type NoteId, type Pitch } from './notes';
 import type { ChordId } from './types';
 
@@ -28,7 +29,7 @@ export function isChordId(x: unknown): x is ChordId {
 /** "Do" / "C" / "Do C"; minor: "La m" / "Am" / "La m Am". Hidden → ''. */
 export function chordName(id: ChordId, notation: Notation): string {
   const c = CHORDS[id];
-  const sol = NOTES[c.root].solfege + (c.quality === 'minor' ? ' m' : '');
+  const sol = solfegeName(c.root) + (c.quality === 'minor' ? ' m' : '');
   const abc = NOTES[c.root].letter + (c.quality === 'minor' ? 'm' : '');
   switch (notation) {
     case 'solfege':

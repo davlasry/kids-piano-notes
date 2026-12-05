@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { getLang, solfegeName, t, type Lang } from '../i18n';
 import { audio } from '../audio';
 import { KikiFlying } from '../characters';
-import type { Pitch } from '../core/notes';
+import { NOTE_IDS, type Pitch } from '../core/notes';
 import { useFx } from '../fx';
 import { useNav } from '../state/nav';
 import { CtaButton, SpeakerIcon } from '../ui';
@@ -15,7 +16,12 @@ const LETTERS: readonly [string, string, string, Pitch, string][] = [
   ['N', '#3DDC84', '#1F9A56', 'F4', '5deg'],
   ['O', '#2EC4B6', '#1A8C82', 'G4', '-4deg'],
 ];
-const SOLFEGE = ['Do', 'Re', 'Mi', 'Fa', 'Sol'];
+// Hebrew tiles spell פסנתר right-to-left while the pitches still climb left-to-right like a keyboard.
+const TILE_TEXT: Record<Lang, readonly string[]> = {
+  he: ['ר', 'ת', 'נ', 'ס', 'פ'],
+  fr: ['P', 'I', 'A', 'N', 'O'],
+  en: ['P', 'I', 'A', 'N', 'O'],
+};
 const RAY = 'M-6 -70 H6 L3 -48 H-3 Z';
 
 export function TitleScreen({ onUnlocked }: { onUnlocked?: () => void }) {
@@ -26,7 +32,10 @@ export function TitleScreen({ onUnlocked }: { onUnlocked?: () => void }) {
   // First tap anywhere: Tone.start() must run synchronously inside this gesture (iOS).
   const unlock = () => {
     if (audio.isUnlocked()) return;
-    void audio.unlock().then(() => onUnlocked?.());
+    void audio.unlock().then(() => {
+      onUnlocked?.();
+      audio.voice('say.welcome');
+    });
   };
 
   return (
@@ -34,7 +43,7 @@ export function TitleScreen({ onUnlocked }: { onUnlocked?: () => void }) {
       onPointerDown={unlock}
       style={{
         position: 'relative', width: '100%', height: '100%', background: '#DFF3D8',
-        fontFamily: "'Nunito', system-ui, sans-serif", color: '#1F3B2A', overflow: 'hidden',
+        fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif", color: '#1F3B2A', overflow: 'hidden',
       }}
     >
       <div aria-hidden="true" style={{ position: 'absolute', right: 40, top: '11.4%', width: 0, height: 0 }}>
@@ -85,16 +94,17 @@ export function TitleScreen({ onUnlocked }: { onUnlocked?: () => void }) {
 
       <div style={{ position: 'absolute', left: 0, right: 0, top: '22.5%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         <div style={{ position: 'relative', display: 'flex', gap: 8 }}>
-          {LETTERS.map(([ch, c, edge, pitch, tilt], i) => {
+          {LETTERS.map(([, c, edge, pitch, tilt], i) => {
+            const ch = TILE_TEXT[getLang()][i]!;
             const on = hit?.i === i;
             return (
-              <div key={ch} style={{ position: 'relative', animation: `shell-title-in .5s cubic-bezier(.3,1.5,.5,1) ${(0.1 + i * 0.09).toFixed(2)}s both` }}>
+              <div key={i} style={{ position: 'relative', animation: `shell-title-in .5s cubic-bezier(.3,1.5,.5,1) ${(0.1 + i * 0.09).toFixed(2)}s both` }}>
                 <div className="amb" style={{ animation: `shell-title-bob 2.6s ease-in-out ${(-i * 0.35).toFixed(2)}s infinite` }}>
                   <button
                     key={on ? hit.n : 0}
                     type="button"
                     className="ui-btn"
-                    aria-label={`Play ${SOLFEGE[i]}`}
+                    aria-label={t('title.playNote', { note: solfegeName(NOTE_IDS[i]!) })}
                     onClick={() => {
                       fx.emit('keyTap', { pitch });
                       setHit((h) => ({ i, n: (h?.n ?? 0) + 1 }));
@@ -122,16 +132,16 @@ export function TitleScreen({ onUnlocked }: { onUnlocked?: () => void }) {
             );
           })}
         </div>
-        <div style={{ fontSize: 48, fontWeight: 900, letterSpacing: '.02em', color: '#2F6B45', animation: 'shell-title-pop .5s cubic-bezier(.3,1.6,.5,1) .7s both' }}>Jungle</div>
-        <div style={{ fontSize: 16, fontWeight: 800, color: '#2F5A3C', animation: 'shell-title-pop .4s ease .9s both' }}>Tap the letters!</div>
+        <div style={{ fontSize: 48, fontWeight: 900, letterSpacing: '.02em', color: '#2F6B45', animation: 'shell-title-pop .5s cubic-bezier(.3,1.6,.5,1) .7s both' }}>{t('app.jungle')}</div>
+        <div style={{ fontSize: 16, fontWeight: 800, color: '#2F5A3C', animation: 'shell-title-pop .4s ease .9s both' }}>{t('title.tapLetters')}</div>
       </div>
 
       <CtaButton size="hero" icon="play" breathing onClick={() => go({ name: 'map' })} style={{ position: 'absolute', left: 24, right: 24, bottom: 60 }}>
-        Play
+        {t('title.play')}
       </CtaButton>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 22, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6, fontSize: 14, fontWeight: 800, color: '#FFFDF6' }}>
         <SpeakerIcon size={18} color="#FFFDF6" loud />
-        Sound on for the best jungle
+        {t('title.soundOn')}
       </div>
     </div>
   );

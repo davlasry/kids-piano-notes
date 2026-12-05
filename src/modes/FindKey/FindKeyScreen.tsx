@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { t } from '../../i18n';
 import { audio } from '../../audio';
 import { Leo } from '../../characters';
 import { keyLabels } from '../../core/levels';
@@ -42,9 +43,19 @@ function FindKeyGame({ level }: ModeScreenProps) {
 
   const sayName = () => audio.voice(`note.${notation === 'letters' ? 'letter' : 'solfege'}.${parsePitch(target).id}`);
 
+  const promptRef = useRef(s.promptKey);
+  promptRef.current = s.promptKey;
   useEffect(() => {
-    if (s.promptKey > 0) fx.emit('newPrompt');
-    sayName();
+    if (s.promptKey > 0) {
+      fx.emit('newPrompt');
+      sayName();
+      return;
+    }
+    audio.voice('say.feedLeo');
+    const first = s.promptKey;
+    later(() => {
+      if (promptRef.current === first) sayName();
+    }, 3400);
   }, [s.promptKey]);
 
   useEffect(() => {
@@ -66,14 +77,14 @@ function FindKeyGame({ level }: ModeScreenProps) {
     }, 100);
   };
 
-  const bubble = last === null ? 'I want THIS note!' : last === 'correct' ? 'Yummy! More!' : 'Hmm, not that one…';
+  const bubble = last === null ? t('findKey.want') : last === 'correct' ? t('findKey.yummy') : t('findKey.notThat');
 
   return (
     <Stage background="#DFF3D8" padding="56px 16px 24px" gap={14}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <IconButton
           icon="back"
-          ariaLabel="Back to map"
+          ariaLabel={t('back.map')}
           onClick={() => go({ name: 'map' })}
           style={{ boxShadow: '0 4px 0 rgba(31,59,42,0.15)' }}
         />
@@ -87,7 +98,7 @@ function FindKeyGame({ level }: ModeScreenProps) {
             state={last === 'correct' ? 'eat' : last === 'wrong' ? 'hmm' : 'idle'}
             pulse={s.tick}
             onClick={sayName}
-            aria-label={`Leo the lion. Hear the note again`}
+            aria-label={t('findKey.leoAria')}
           />
         </div>
         <SpeechBubble popKey={`${s.promptKey}-${s.tick}`} style={{ boxShadow: '0 5px 0 rgba(31,59,42,0.12)' }}>
@@ -105,7 +116,7 @@ function FindKeyGame({ level }: ModeScreenProps) {
             layout="single"
             geometry={GEOMETRY}
             notes={[{ pitch: target, fill: last === 'correct' ? n.color : undefined, animation: uiAnim.drop }]}
-            ariaLabel={`Staff showing one note: ${noteName(n.id, notation)}`}
+            ariaLabel={t('staff.oneNote', { note: noteName(n.id, notation) })}
           />
           <NoteTag
             key={`${s.promptKey}-${last === 'correct'}`}

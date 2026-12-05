@@ -1,0 +1,153 @@
+{
+  "voice": "Thomas",
+  "clips": {
+    "note.solfege.C": {
+      "file": "note.solfege.C.m4a",
+      "text": "Do"
+    },
+    "note.solfege.D": {
+      "file": "note.solfege.D.m4a",
+      "text": "Ré"
+    },
+    "note.solfege.E": {
+      "file": "note.solfege.E.m4a",
+      "text": "Mi"
+    },
+    "note.solfege.F": {
+      "file": "note.solfege.F.m4a",
+      "text": "Fa"
+    },
+    "note.solfege.G": {
+      "file": "note.solfege.G.m4a",
+      "text": "Sol"
+    },
+    "note.solfege.A": {
+      "file": "note.solfege.A.m4a",
+      "text": "La"
+    },
+    "note.solfege.B": {
+      "file": "note.solfege.B.m4a",
+      "text": "Si"
+    },
+    "note.letter.C": {
+      "file": "note.letter.C.m4a",
+      "text": "C"
+    },
+    "note.letter.D": {
+      "file": "note.letter.D.m4a",
+      "text": "D"
+    },
+    "note.letter.E": {
+      "file": "note.letter.E.m4a",
+      "text": "E"
+    },
+    "note.letter.F": {
+      "file": "note.letter.F.m4a",
+      "text": "F"
+    },
+    "note.letter.G": {
+      "file": "note.letter.G.m4a",
+      "text": "G"
+    },
+    "note.letter.A": {
+      "file": "note.letter.A.m4a",
+      "text": "A"
+    },
+    "note.letter.B": {
+      "file": "note.letter.B.m4a",
+      "text": "B"
+    },
+    "say.squawkWhichNote": {
+      "file": "say.squawkWhichNote.m4a",
+      "text": "Croâ ! C’est quelle note ?"
+    },
+    "say.yummyMore": {
+      "file": "say.yummyMore.m4a",
+      "text": "Miam ! Encore !"
+    },
+    "say.hmmTryAgain": {
+      "file": "say.hmmTryAgain.m4a",
+      "text": "Hmm, essaie encore !"
+    },
+    "say.listen": {
+      "file": "say.listen.m4a",
+      "text": "Écoute…"
+    },
+    "say.yourTurn": {
+      "file": "say.yourTurn.m4a",
+      "text": "À toi !"
+    },
+    "say.perfectEcho": {
+      "file": "say.perfectEcho.m4a",
+      "text": "Écho parfait !"
+    },
+    "say.kikiWillSing": {
+      "file": "say.kikiWillSing.m4a",
+      "text": "Kiki va chanter. Écoute, puis rejoue !"
+    },
+    "say.hopAcross": {
+      "file": "say.hopAcross.m4a",
+      "text": "Joue les notes pour sauter sur les pierres !"
+    },
+    "say.picnicTime": {
+      "file": "say.picnicTime.m4a",
+      "text": "Pique-nique ! Joue l’accord !"
+    },
+    "say.feedLeo": {
+      "file": "say.feedLeo.m4a",
+      "text": "Nourris Léo ! Touche la touche de cette note."
+    },
+    "say.feedKiki": {
+      "file": "say.feedKiki.m4a",
+      "text": "Nourris Kiki ! Quelle note est sur les lignes ?"
+    },
+    "say.kikiIsFull": {
+      "file": "say.kikiIsFull.m4a",
+      "text": "Kiki n’a plus faim !"
+    },
+    "say.catchTheFruit": {
+      "file": "say.catchTheFruit.m4a",
+      "text": "Attrape chaque fruit avant Momo !"
+    },
+    "say.meetTheClefs": {
+      "file": "say.meetTheClefs.m4a",
+      "text": "Voici les clés !"
+    },
+    "say.doIsTheHomeTree": {
+      "file": "say.doIsTheHomeTree.m4a",
+      "text": "Do, c’est l’arbre maison."
+    },
+    "say.middleDo": {
+      "file": "say.middleDo.m4a",
+      "text": "Le do du milieu est pile entre les deux clés."
+    },
+    "say.greatJob": {
+      "file": "say.greatJob.m4a",
+      "text": "Bravo !"
+    },
+    "say.newSticker": {
+      "file": "say.newSticker.m4a",
+      "text": "Nouvel autocollant !"
+    },
+    "say.peelMe": {
+      "file": "say.peelMe.m4a",
+      "text": "Décolle-moi !"
+    },
+    "say.tapTheLetters": {
+      "file": "say.tapTheLetters.m4a",
+      "text": "Touche les lettres !"
+    },
+    "say.welcome": {
+      "file": "say.welcome.m4a",
+      "text": "Piano Jungle ! Appuie sur le gros bouton pour jouer."
+    },
+    "say.pickLevel": {
+      "file": "say.pickLevel.m4a",
+      "text": "Appuie sur le gros bouton orange pour jouer !"
+    },
+    "say.stickerBook": {
+      "file": "say.stickerBook.m4a",
+      "text": "Ton album d’autocollants !"
+    }
+  }
+}

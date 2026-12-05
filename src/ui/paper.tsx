@@ -31,7 +31,7 @@ export function Stage({
         height: '100%',
         boxSizing: 'border-box',
         background,
-        fontFamily: "'Nunito', system-ui, sans-serif",
+        fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif",
         color: INK,
         display: 'flex',
         flexDirection: 'column',

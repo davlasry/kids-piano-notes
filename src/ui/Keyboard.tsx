@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { noteOf, noteName, type Notation, type Pitch } from '../core/notes';
+import { solfegeName, t } from '../i18n';
 import type { KeyboardProps } from './types';
 import { blackKeyLefts, keyboardStyle } from './keyboardLayout';
 import { PRESS_KEYFRAMES, PRESS_TIMING, WOBBLE_KEYFRAMES, WOBBLE_TIMING, rgba } from './anim';
@@ -18,7 +19,7 @@ export type KeyboardExtraProps = {
 function mainLabel(p: Pitch, notation: Notation): string {
   const n = noteOf(p);
   if (notation === 'hidden') return '';
-  return notation === 'letters' ? n.letter : n.solfege;
+  return notation === 'letters' ? n.letter : solfegeName(n.id);
 }
 
 function subLabel(p: Pitch, notation: Notation, sub: Notation | undefined): string {
@@ -83,7 +84,7 @@ export function Keyboard({
         ...style,
       }}
     >
-      <div role="group" aria-label="Piano keys" style={{ display: 'flex', gap: st.gap, height: '100%' }}>
+      <div role="group" aria-label={t('keys.aria')} style={{ display: 'flex', gap: st.gap, height: '100%' }}>
         {keys.map((p) => {
           const n = noteOf(p);
           const isLit = lit.includes(p);
@@ -123,7 +124,7 @@ export function Keyboard({
               }}
               type="button"
               className="ui-key"
-              aria-label={`${n.solfege} ${n.letter}`}
+              aria-label={`${solfegeName(n.id)} ${n.letter}`}
               aria-disabled={disabled || undefined}
               data-pitch={p}
               style={keyStyle}

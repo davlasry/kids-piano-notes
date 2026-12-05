@@ -6,6 +6,7 @@ import { Screen } from './screens/Screen';
 import { DevRouter, devPageName } from './dev/DevRouter';
 import { useNav, type Route } from './state/nav';
 import { useGameStore } from './state/store';
+import { setLang } from './i18n';
 import './screens/screens.css';
 
 function musicFor(route: Route, unlocked: boolean): MusicTrack | null {
@@ -26,6 +27,9 @@ export function App() {
   const sound = useGameStore((s) => s.settings.sound);
   const music = useGameStore((s) => s.settings.music);
   const haptics = useGameStore((s) => s.settings.haptics);
+  const lang = useGameStore((s) => s.settings.lang);
+  // Set during render, not in an effect: children call t() in this same render pass.
+  setLang(lang);
   const [unlocked, setUnlocked] = useState(() => audio.isUnlocked());
   const dev = devPageName();
 

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { t, type StringKey } from '../../i18n';
 import { CHORDS, chordName, type ChordQuality } from '../../core/chords';
 import { noteOf, type Notation } from '../../core/notes';
 import type { ChordId } from '../../core/types';
@@ -86,7 +87,7 @@ export function PickCards({
       {choices.map((id) => (
         <PaperButton
           key={`${id}-${wobble.id === id ? wobble.k : 0}`}
-          ariaLabel={`${chordName(id, 'both')} chord`}
+          ariaLabel={t('chord.named', { name: chordName(id, 'both') })}
           testId={`pick-${id}`}
           wobbleKey={wobble.id === id ? wobble.k : 0}
           onTap={(at) => onPick(id, at)}
@@ -155,9 +156,9 @@ function RainFace() {
   );
 }
 
-const FACES: { q: ChordQuality; label: string; bg: string; face: () => ReactNode }[] = [
-  { q: 'major', label: 'Happy', bg: '#FFE9A8', face: SunFace },
-  { q: 'minor', label: 'Sad', bg: '#D6E4F5', face: RainFace },
+const FACES: { q: ChordQuality; label: StringKey; bg: string; face: () => ReactNode }[] = [
+  { q: 'major', label: 'chord.happy', bg: '#FFE9A8', face: SunFace },
+  { q: 'minor', label: 'chord.sad', bg: '#D6E4F5', face: RainFace },
 ];
 
 /** Level 3: major (sunny) vs minor (rainy) face cards. */
@@ -167,7 +168,7 @@ export function QualityCards({ wobble, onPick }: { wobble: Wobble<ChordQuality>;
       {FACES.map((f) => (
         <PaperButton
           key={`${f.q}-${wobble.id === f.q ? wobble.k : 0}`}
-          ariaLabel={`${f.label} chord`}
+          ariaLabel={t('chord.named', { name: t(f.label) })}
           testId={`quality-${f.q}`}
           background={f.bg}
           wobbleKey={wobble.id === f.q ? wobble.k : 0}
@@ -175,7 +176,7 @@ export function QualityCards({ wobble, onPick }: { wobble: Wobble<ChordQuality>;
           style={{ minHeight: 150 }}
         >
           {f.face()}
-          <div style={{ background: PAPER, borderRadius: 999, padding: '2px 12px', fontSize: 16, fontWeight: 900 }}>{f.label}</div>
+          <div style={{ background: PAPER, borderRadius: 999, padding: '2px 12px', fontSize: 16, fontWeight: 900 }}>{t(f.label)}</div>
         </PaperButton>
       ))}
     </div>

@@ -1,5 +1,6 @@
 import type { Notation } from '../core/notes';
 import type { Clef, ModeId } from '../core/types';
+import type { Lang } from '../i18n';
 
 export interface Settings {
   notation: Exclude<Notation, 'hidden'>;
@@ -9,6 +10,7 @@ export interface Settings {
   /** null = follow OS prefers-reduced-motion. */
   reduceMotion: boolean | null;
   lastClef: Clef;
+  lang: Lang;
 }
 
 export interface LevelProgress {

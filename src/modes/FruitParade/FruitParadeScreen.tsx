@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useSayOnMount } from '../../audio/useSay';
+import { t } from '../../i18n';
 import { createPortal } from 'react-dom';
 import type { ModeScreenProps } from '../types';
 import { CARD_SHADOW, Keyboard, ScreenHeader, Stage, Staff, STAFF_PRESETS, ledgerYs, staffY } from '../../ui';
@@ -116,6 +118,7 @@ function FlyingFruit({ f, onDone }: { f: Flyer; onDone: () => void }) {
 }
 
 export function FruitParadeScreen({ level }: ModeScreenProps) {
+  useSayOnMount('say.catchTheFruit');
   const def = getLevel('fruitParade', level);
   const actions = useGameStore((s) => s.actions);
   const go = useNav((s) => s.go);
@@ -251,8 +254,9 @@ export function FruitParadeScreen({ level }: ModeScreenProps) {
     <div className="fp" data-tint={tint ?? undefined} style={{ height: '100%' }}>
       <Stage padding={short ? '20px 16px 16px' : undefined} gap={short ? 10 : 12}>
         <ScreenHeader
-          title="Fruit parade"
-          subtitle="Catch each fruit before Momo grabs it"
+          say="say.catchTheFruit"
+          title={t('mode.fruitParade')}
+          subtitle={t('fruit.sub')}
           onBack={() => go({ name: 'map' })}
           right={
             <div
@@ -308,7 +312,7 @@ export function FruitParadeScreen({ level }: ModeScreenProps) {
               layout="single"
               geometry="rain"
               notes={[]}
-              ariaLabel="Fruits carrying notes slide along the staff toward the catch line"
+              ariaLabel={t('fruit.aria')}
               style={{ position: 'absolute', inset: 0 }}
             >
               {fruits.map((f) => {
@@ -344,7 +348,7 @@ export function FruitParadeScreen({ level }: ModeScreenProps) {
                 );
               })}
               <text x="124" y="232" fontSize="15" fontWeight="800" fontFamily="Nunito, sans-serif" fill="#3E7A4F">
-                ← catch zone
+                {t('fruit.zone')}
               </text>
             </Staff>
             <div style={{ position: 'absolute', left: 12, top: 190 }}>

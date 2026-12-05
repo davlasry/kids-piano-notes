@@ -1,4 +1,5 @@
 import type { Pitch } from '../../core/notes';
+import { t, tn } from '../../i18n';
 
 /** Snapshot of a JEcho round, mirroring the board script's state. */
 export interface EchoView {
@@ -42,16 +43,15 @@ export function slotView(v: EchoView, k: number): SlotView {
 }
 
 export function echoTitle(v: EchoView, singer: string): string {
-  if (v.won) return 'Perfect echo!';
-  if (isBusy(v)) return 'Listen…';
-  if (v.sung) return 'Your turn!';
-  const n = v.seq.length;
-  return `${singer} will sing ${n} ${n === 1 ? 'note' : 'notes'}`;
+  if (v.won) return t('echo.perfect');
+  if (isBusy(v)) return t('echo.listening');
+  if (v.sung) return t('echo.yourTurn');
+  return tn('echo.willSing', v.seq.length, { name: singer });
 }
 
 export function listenLabel(v: EchoView): string {
-  if (v.won) return 'New song';
-  return v.sung ? 'Hear again' : 'Listen';
+  if (v.won) return t('echo.newSong');
+  return v.sung ? t('echo.hearAgain') : t('echo.listen');
 }
 
 export type TapResult = 'ignored' | 'partial' | 'complete' | 'wrong';

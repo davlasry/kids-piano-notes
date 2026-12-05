@@ -64,7 +64,7 @@ export default function Kit() {
   ];
 
   return (
-    <div style={{ height: '100%', overflowY: 'auto', background: '#F4EEDC', fontFamily: "'Nunito', system-ui, sans-serif", color: '#1F3B2A' }}>
+    <div style={{ height: '100%', overflowY: 'auto', background: '#F4EEDC', fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif", color: '#1F3B2A' }}>
       <div style={{ position: 'sticky', top: 0, zIndex: 5, background: '#2F6B45', color: '#FFFDF6', padding: '8px 16px', fontWeight: 900 }}>
         UI kit · last key: {last}
       </div>

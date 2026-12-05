@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { audio } from '../audio';
+import { useSayOnMount } from '../audio/useSay';
+import { t } from '../i18n';
 import { Character } from '../characters';
 import { nextStopAfter, stopIndex } from '../core/journey';
 import { stickerById, stickerLabel } from '../core/stickers';
@@ -24,6 +27,7 @@ export function RewardScreen({ result }: { result: SessionResult }) {
   const [peeling, setPeeling] = useState(false);
   const [rootRef, box] = useBox<HTMLDivElement>();
   const peelRef = useRef<HTMLButtonElement>(null);
+  useSayOnMount('say.greatJob', 700);
 
   useEffect(() => {
     const t = setTimeout(() => fx.emit('sessionEnd'), 80);
@@ -44,6 +48,7 @@ export function RewardScreen({ result }: { result: SessionResult }) {
     if (peeled) return;
     setPeeled(true);
     setPeeling(true);
+    if (sticker) audio.voice('say.newSticker');
     const r = peelRef.current?.getBoundingClientRect();
     fx.emit('stickerPeel', { at: r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined, color: sticker?.fill });
   };
@@ -52,7 +57,7 @@ export function RewardScreen({ result }: { result: SessionResult }) {
     <div
       ref={rootRef}
       style={{
-        width: '100%', height: '100%', boxSizing: 'border-box', background: '#FFE9A8', fontFamily: "'Nunito', system-ui, sans-serif", color: '#1F3B2A',
+        width: '100%', height: '100%', boxSizing: 'border-box', background: '#FFE9A8', fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif", color: '#1F3B2A',
         display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 'clamp(20px, 7.6dvh, 64px) 20px clamp(16px, 3.3dvh, 28px)', gap: 14,
         overflow: 'hidden', position: 'relative',
       }}
@@ -87,8 +92,8 @@ export function RewardScreen({ result }: { result: SessionResult }) {
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgba(31,59,42,.28)', pointerEvents: 'none', animation: 'shell-reward-dim .7s ease-out .1s both' }} />
 
       <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, animation: 'shell-reward-pop .5s cubic-bezier(.3,1.6,.5,1) both' }}>
-        <div style={{ fontSize: 18, fontWeight: 900, color: '#7A5A10' }}>{levelNo > 0 ? `Level ${levelNo} done` : 'All done'}</div>
-        <div style={{ fontSize: 38, fontWeight: 900, lineHeight: 1 }}>Great job!</div>
+        <div style={{ fontSize: 18, fontWeight: 900, color: '#7A5A10' }}>{levelNo > 0 ? t('reward.levelDone', { n: levelNo }) : t('reward.allDone')}</div>
+        <div style={{ fontSize: 38, fontWeight: 900, lineHeight: 1 }}>{t('reward.great')}</div>
       </div>
 
       <div role="img" aria-label={`${result.stars} of 3 stars`} data-testid="reward-stars" data-stars={result.stars} style={{ position: 'relative', display: 'flex', gap: 8, alignItems: 'flex-end' }}>
@@ -140,7 +145,7 @@ export function RewardScreen({ result }: { result: SessionResult }) {
             type="button"
             className="ui-btn"
             onClick={peel}
-            aria-label="Peel the mystery sticker"
+            aria-label={t('reward.peelAria')}
             style={{
               font: 'inherit', position: 'absolute', left: 15, top: 10, width: 200, height: 200, border: 0, padding: 0, background: 'transparent',
               transformOrigin: '0% 100%', animation: peeling ? 'shell-reward-peel .6s cubic-bezier(.5,0,.7,.4) both' : 'shell-reward-invite 2.4s ease-in-out 1.4s infinite',
@@ -149,12 +154,12 @@ export function RewardScreen({ result }: { result: SessionResult }) {
             <div style={{ width: 200, height: 200, borderRadius: '50%', background: '#FF8A3D', boxShadow: '0 6px 0 #C25A16', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, color: '#1F3B2A', position: 'relative', overflow: 'hidden' }}>
               <div style={{ position: 'absolute', right: -6, top: -6, width: 70, height: 70, background: '#FFD6C2', borderRadius: '0 0 0 70px', boxShadow: '-4px 4px 0 rgba(31,59,42,.15)' }} />
               <div style={{ fontSize: 64, fontWeight: 900, lineHeight: 1 }}>?</div>
-              <div style={{ fontSize: 20, fontWeight: 900 }}>Peel me!</div>
+              <div style={{ fontSize: 20, fontWeight: 900 }}>{t('reward.peel')}</div>
             </div>
           </button>
         )}
         <div style={{ position: 'absolute', left: 0, right: 0, bottom: 12, textAlign: 'center', fontSize: 18, fontWeight: 900, opacity: peeled ? 1 : 0, transition: 'opacity .3s ease .5s' }}>
-          {sticker ? `New sticker: ${stickerLabel(sticker, notation)}!` : 'Super star!'}
+          {sticker ? t('reward.newSticker', { name: stickerLabel(sticker, notation) }) : t('reward.superStar')}
         </div>
       </div>
 
@@ -163,17 +168,17 @@ export function RewardScreen({ result }: { result: SessionResult }) {
       <div style={{ position: 'relative', alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: 12, animation: 'shell-reward-in .5s ease-out 1.6s both' }}>
         {sticker ? (
           <CtaButton icon="book" size="lg" fontSize={22} onClick={() => go({ name: 'stickers' })}>
-            Put it in my book
+            {t('reward.book')}
           </CtaButton>
         ) : (
           next && (
             <CtaButton icon="play" size="lg" fontSize={22} onClick={() => go({ name: 'play', mode: next.mode, level: next.level })}>
-              Next level
+              {t('reward.next')}
             </CtaButton>
           )
         )}
         <PillButton size="lg" onClick={() => go({ name: 'map' })} style={{ boxShadow: '0 4px 0 rgba(31,59,42,.18)' }}>
-          Back to the jungle
+          {t('reward.back')}
         </PillButton>
       </div>
     </div>
@@ -187,7 +192,7 @@ function StickerArt({ result }: { result: SessionResult }) {
     return (
       <div style={{ ...inner, background: '#CFE8B8', alignItems: 'flex-end' }}>
         <div className="amb" style={{ animation: 'shell-reward-bob 2.4s ease-in-out infinite' }}>
-          <Character animal={sticker.animal} size={120} aria-label={`${sticker.label} sticker`} />
+          <Character animal={sticker.animal} size={120} aria-label={t('reward.stickerAria', { name: t(`name.${sticker.animal}`) })} />
         </div>
       </div>
     );
@@ -197,7 +202,7 @@ function StickerArt({ result }: { result: SessionResult }) {
       <div
         className="amb"
         role="img"
-        aria-label={`${sticker?.label ?? 'Star'} sticker`}
+        aria-label={t('reward.stickerAria', { name: sticker ? stickerLabel(sticker, 'solfege') : t('sticker.star') })}
         style={{ fontFamily: "'Noto Music', serif", fontSize: 92, lineHeight: 1, color: '#1F3B2A', animation: 'shell-reward-bob 2.4s ease-in-out infinite' }}
       >
         {sticker ? sticker.glyph : '★'}

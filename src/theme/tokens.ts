@@ -25,7 +25,7 @@ export const shadow = {
 } as const;
 
 export const font = {
-  body: "'Nunito', system-ui, sans-serif",
+  body: "'Nunito', 'Rubik', system-ui, sans-serif",
   music: "'Noto Music', serif",
 } as const;
 

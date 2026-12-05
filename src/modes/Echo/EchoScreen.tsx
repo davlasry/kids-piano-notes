@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useSayOnMount } from '../../audio/useSay';
+import { solfegeName, t } from '../../i18n';
 import { audio } from '../../audio';
 import { Character } from '../../characters';
 import { MODE_INFO } from '../../core/journey';
@@ -50,6 +52,7 @@ function newSeed(): number | string {
 }
 
 export function EchoScreen({ level }: ModeScreenProps) {
+  useSayOnMount('say.kikiWillSing');
   const def = getLevel('echo', level);
   const rounds = useMemo(() => makeRounds(def, newSeed()), [def]);
   const info = MODE_INFO.echo;
@@ -205,7 +208,7 @@ export function EchoScreen({ level }: ModeScreenProps) {
       : singerAnim === 'dance'
         ? 'echo-dance .8s ease-in-out 3'
         : 'echo-sing .4s ease both';
-  const title = echoTitle(view, info.animalName);
+  const title = echoTitle(view, t('name.parrot'));
 
   return (
     <Stage gap={16} style={{ minHeight: 0 }}>
@@ -213,8 +216,9 @@ export function EchoScreen({ level }: ModeScreenProps) {
       <JungleTop variant="echo" />
 
       <ScreenHeader
-        title={info.title}
-        subtitle={`Sing back what ${info.animalName} sang`}
+        say="say.kikiWillSing"
+        title={t('mode.echo')}
+        subtitle={t('echo.sub', { name: t('name.parrot') })}
         onBack={() => go({ name: 'map' })}
         right={
           <div ref={dotsRef}>
@@ -252,7 +256,7 @@ export function EchoScreen({ level }: ModeScreenProps) {
               state={singerState}
               pulse={singerState === 'hmm' ? hmm : 0}
               size={SINGER_SIZE}
-              aria-label={busy ? `${info.animalName} singing` : info.animalName}
+              aria-label={busy ? t('echo.singing', { name: t('name.parrot') }) : t('name.parrot')}
             />
           </div>
         </div>
@@ -321,7 +325,7 @@ export function EchoScreen({ level }: ModeScreenProps) {
 
 function slotLabel(p: Pitch, notation: string): string {
   const n = noteOf(p);
-  return notation === 'letters' ? n.letter : n.solfege;
+  return notation === 'letters' ? n.letter : solfegeName(n.id);
 }
 
 function Slot({
@@ -445,7 +449,7 @@ function Pad({
     <button
       ref={ref}
       type="button"
-      aria-label={n.solfege}
+      aria-label={solfegeName(n.id)}
       data-pitch={pitch}
       style={style}
       onPointerDown={(e) => {
@@ -475,8 +479,8 @@ function Pad({
           }}
         />
       )}
-      {letters ? n.letter : n.solfege}
-      <span style={{ fontSize: 16, fontWeight: 800 }}>{letters ? n.solfege : n.letter}</span>
+      {letters ? n.letter : solfegeName(n.id)}
+      <span style={{ fontSize: 16, fontWeight: 800 }}>{letters ? solfegeName(n.id) : n.letter}</span>
     </button>
   );
 }

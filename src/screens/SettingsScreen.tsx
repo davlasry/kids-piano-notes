@@ -4,16 +4,17 @@ import { useNav } from '../state/nav';
 import { useGameStore } from '../state/store';
 import type { Settings } from '../state/types';
 import { Card, CtaButton, IconButton, PillButton, PillToggle, Stage } from '../ui';
+import { LANG_FLAG, LANG_NAME, LANGS, solfegeName, t } from '../i18n';
 import './screens.css';
 
 export const GATE_HOLD_MS = 3000;
 
 type OnOff = 'on' | 'off';
 type Motion = 'os' | 'on' | 'off';
-const ON_OFF = [
-  { value: 'on', label: 'On' },
-  { value: 'off', label: 'Off' },
-] as const;
+const onOffOptions = () => [
+  { value: 'on' as const, label: t('set.on') },
+  { value: 'off' as const, label: t('set.off') },
+];
 
 export function SettingsScreen() {
   const go = useNav((s) => s.go);
@@ -21,8 +22,8 @@ export function SettingsScreen() {
   return (
     <Stage gap={14} padding="clamp(16px, 6.2dvh, 52px) 16px clamp(14px, 2.8dvh, 24px)">
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <IconButton icon="back" ariaLabel="Back to map" onClick={() => go({ name: 'map' })} />
-        <div style={{ fontSize: 26, fontWeight: 900 }}>{open ? 'Grown-ups' : 'For grown-ups'}</div>
+        <IconButton icon="back" ariaLabel={t('back.map')} onClick={() => go({ name: 'map' })} />
+        <div style={{ fontSize: 26, fontWeight: 900 }}>{open ? t('set.title') : t('set.gateTitle')}</div>
       </div>
       {open ? <SettingsPanel /> : <ParentGate onPass={() => setOpen(true)} />}
     </Stage>
@@ -47,12 +48,12 @@ export function ParentGate({ onPass }: { onPass: () => void }) {
   const C = 2 * Math.PI * R;
   return (
     <Card padding="28px 20px" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, textAlign: 'center' }}>
-      <div style={{ fontSize: 20, fontWeight: 900 }}>Grown-ups only</div>
-      <div style={{ fontSize: 16, fontWeight: 800, color: '#3E7A4F' }}>Press and hold the button for 3 seconds</div>
+      <div style={{ fontSize: 20, fontWeight: 900 }}>{t('set.gateOnly')}</div>
+      <div style={{ fontSize: 16, fontWeight: 800, color: '#3E7A4F' }}>{t('set.gateHint')}</div>
       <button
         type="button"
         className="ui-btn"
-        aria-label="Hold for 3 seconds to open settings"
+        aria-label={t('set.gateAria')}
         data-holding={holding}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -110,15 +111,27 @@ function SettingsPanel() {
   return (
     <div className="shell-scroll" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 14, margin: '-8px -4px', padding: '8px 4px', animation: 'shell-fade-in .3s ease both' }}>
       <Card padding="10px 16px" style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0 }}>
-        <Row label="Note names">
+        <Row label={t('set.language')}>
           <PillToggle
             compact
-            ariaLabel="Note names"
+            ariaLabel={t('set.language')}
+            value={settings.lang}
+            options={LANGS.map((l) => ({ value: l, label: `${LANG_FLAG[l]} ${LANG_NAME[l]}` }))}
+            onChange={(v) => {
+              setSetting('lang', v);
+              fx.emit('toggle');
+            }}
+          />
+        </Row>
+        <Row label={t('set.noteNames')}>
+          <PillToggle
+            compact
+            ariaLabel={t('set.noteNames')}
             value={settings.notation}
             options={[
-              { value: 'solfege', label: 'Do Re Mi' },
+              { value: 'solfege', label: `${solfegeName('C')} ${solfegeName('D')} ${solfegeName('E')}` },
               { value: 'letters', label: 'C D E' },
-              { value: 'both', label: 'Both' },
+              { value: 'both', label: t('set.both') },
             ]}
             onChange={(v) => {
               setNotation(v);
@@ -126,24 +139,24 @@ function SettingsPanel() {
             }}
           />
         </Row>
-        <Row label="Sound effects">
-          <PillToggle ariaLabel="Sound effects" value={onOff(settings.sound)} options={ON_OFF} onChange={toggle('sound')} />
+        <Row label={t('set.sound')}>
+          <PillToggle ariaLabel={t('set.sound')} value={onOff(settings.sound)} options={onOffOptions()} onChange={toggle('sound')} />
         </Row>
-        <Row label="Music">
-          <PillToggle ariaLabel="Music" value={onOff(settings.music)} options={ON_OFF} onChange={toggle('music')} />
+        <Row label={t('set.music')}>
+          <PillToggle ariaLabel={t('set.music')} value={onOff(settings.music)} options={onOffOptions()} onChange={toggle('music')} />
         </Row>
-        <Row label="Haptics">
-          <PillToggle ariaLabel="Haptics" value={onOff(settings.haptics)} options={ON_OFF} onChange={toggle('haptics')} />
+        <Row label={t('set.haptics')}>
+          <PillToggle ariaLabel={t('set.haptics')} value={onOff(settings.haptics)} options={onOffOptions()} onChange={toggle('haptics')} />
         </Row>
-        <Row label="Reduce motion">
+        <Row label={t('set.motion')}>
           <PillToggle
             compact
-            ariaLabel="Reduce motion"
+            ariaLabel={t('set.motion')}
             value={motion}
             options={[
-              { value: 'os', label: 'Auto' },
-              { value: 'on', label: 'On' },
-              { value: 'off', label: 'Off' },
+              { value: 'os', label: t('set.auto') },
+              { value: 'on', label: t('set.on') },
+              { value: 'off', label: t('set.off') },
             ]}
             onChange={(v) => {
               setSetting('reduceMotion', v === 'os' ? null : v === 'on');
@@ -156,8 +169,8 @@ function SettingsPanel() {
       <Card padding="14px 16px" style={{ display: 'flex', flexDirection: 'column', gap: 10, flexShrink: 0 }}>
         {confirmReset ? (
           <>
-            <div style={{ fontSize: 17, fontWeight: 900 }}>Erase all stars and stickers?</div>
-            <div style={{ fontSize: 14, fontWeight: 800, color: '#3E7A4F' }}>This can't be undone. Settings are kept.</div>
+            <div style={{ fontSize: 17, fontWeight: 900 }}>{t('set.eraseQ')}</div>
+            <div style={{ fontSize: 14, fontWeight: 800, color: '#3E7A4F' }}>{t('set.eraseHint')}</div>
             <div style={{ display: 'flex', gap: 10 }}>
               <PillButton
                 size="lg"
@@ -169,24 +182,24 @@ function SettingsPanel() {
                   setResetDone(true);
                 }}
               >
-                Yes, erase
+                {t('set.eraseYes')}
               </PillButton>
               <CtaButton size="sm" variant="green" style={{ flex: 1 }} onClick={() => setConfirmReset(false)}>
-                Keep
+                {t('set.keep')}
               </CtaButton>
             </div>
           </>
         ) : (
-          <Row label={resetDone ? 'Progress erased' : 'Progress'}>
+          <Row label={resetDone ? t('set.erased') : t('set.progress')}>
             <PillButton size="md" background="#F4EEDC" onClick={() => { setResetDone(false); setConfirmReset(true); }}>
-              Reset progress
+              {t('set.reset')}
             </PillButton>
           </Row>
         )}
       </Card>
 
       <div style={{ fontSize: 13, fontWeight: 800, color: '#3E7A4F', textAlign: 'center', padding: '4px 8px', flexShrink: 0 }}>
-        Piano samples: Salamander Grand Piano by Alexander Holm (CC-BY 3.0)
+        {t('set.credit')}
       </div>
     </div>
   );

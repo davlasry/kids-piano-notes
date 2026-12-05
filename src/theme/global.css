@@ -11,7 +11,7 @@
   --cta-edge: #C25A16;
   --ease-snappy: cubic-bezier(.2,.8,.3,1);
   --ease-bouncy: cubic-bezier(.3,1.6,.5,1);
-  --font: 'Nunito', system-ui, sans-serif;
+  --font: 'Nunito', 'Rubik', system-ui, sans-serif;
   --font-music: 'Noto Music', serif;
 }
 
@@ -48,3 +48,7 @@ a { color: var(--ink); }
   html:not([data-reduce-motion='false']) .amb { animation: none !important; }
 }
 html[data-reduce-motion='true'] .amb { animation: none !important; }
+
+/* Hebrew: each text block takes its direction from its own words, so punctuation lands on the
+   correct side. Layout stays left-to-right on purpose: keyboards, staffs and melodies read that way. */
+html[lang='he'] .app :is(div, span, button, b) { unicode-bidi: plaintext; }

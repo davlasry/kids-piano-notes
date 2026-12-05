@@ -1,6 +1,7 @@
 import type { AnimalId } from '../characters/types';
 import type { Progress } from '../state/types';
-import { CHORDS, chordColor } from './chords';
+import { t, type StringKey } from '../i18n';
+import { CHORDS, chordColor, chordName } from './chords';
 import { getLevel } from './levels';
 import { NOTES, noteName, parsePitch, type Notation, type NoteId } from './notes';
 import type { ChordId, ModeId } from './types';
@@ -74,10 +75,24 @@ export function stickerById(id: string): Sticker | undefined {
 }
 
 /** Note/chord stickers follow the notation setting ("Do" / "C"); others keep their name. */
+const EXTRA_KEYS: Record<string, StringKey> = {
+  'clef-sol': 'sticker.clefSol',
+  'clef-fa': 'sticker.clefFa',
+  'extra-home-tree': 'sticker.homeTree',
+  'extra-song': 'sticker.song',
+  'extra-star': 'sticker.star',
+  'extra-firefly': 'sticker.firefly',
+  'extra-sharp': 'sticker.sharp',
+  'extra-flat': 'sticker.flat',
+};
+
 export function stickerLabel(s: Sticker, notation: Exclude<Notation, 'hidden'>): string {
-  if (s.note) return noteName(s.note, notation === 'both' ? 'solfege' : notation);
-  if (s.chord && notation === 'letters') return `${CHORDS[s.chord].root}${CHORDS[s.chord].quality === 'minor' ? 'm' : ''} chord`;
-  return s.label;
+  const one = notation === 'both' ? 'solfege' : notation;
+  if (s.note) return noteName(s.note, one);
+  if (s.chord) return t('chord.named', { name: chordName(s.chord, one) });
+  if (s.animal) return t(`name.${s.animal}`);
+  const key = EXTRA_KEYS[s.id];
+  return key ? t(key) : s.label;
 }
 
 function relevance(s: Sticker, mode: ModeId, level: number): number {

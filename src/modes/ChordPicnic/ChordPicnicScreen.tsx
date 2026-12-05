@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSayOnMount } from '../../audio/useSay';
+import { t } from '../../i18n';
 import { audio } from '../../audio';
 import { chordColor, chordName, type ChordQuality } from '../../core/chords';
 import { getLevel, keyLabels } from '../../core/levels';
@@ -17,11 +19,11 @@ import { chordOf, freshRound, glowKeys, pickAnswer, tapKey, type RoundState } fr
 const PARTY_DELAY_MS = 600;
 const CTA_ANIM = 'ui-pop .45s cubic-bezier(.3,1.6,.5,1) .6s both';
 
-const COPY = {
-  chord: { sub: '3 friends share one blanket', a: 'A chord is a', b: 'snowman of notes', c: 'Skip one key, take one, skip one, take one.' },
-  pickChord: { sub: 'Which snowman did you hear?', a: 'Listen!', b: 'Which snowman?', c: 'Tap the card you heard.' },
-  quality: { sub: 'Happy or sad?', a: 'Listen!', b: 'Sunny or rainy?', c: 'Happy chords smile, sad chords rain.' },
-} as const;
+const COPY_PREFIX = { chord: 'chord', pickChord: 'pick', quality: 'quality' } as const;
+const copyFor = (kind: keyof typeof COPY_PREFIX) => {
+  const p = COPY_PREFIX[kind];
+  return { sub: t(`${p}.sub`), a: t(`${p}.a`), b: t(`${p}.b`), c: t(`${p}.c`) };
+};
 
 function useShortScreen(): boolean {
   const read = () => (typeof window === 'undefined' ? false : window.innerHeight < 760);
@@ -41,6 +43,7 @@ function centerOf(el: HTMLElement | null): { x: number; y: number } | undefined 
 }
 
 export function ChordPicnicScreen({ level }: ModeScreenProps) {
+  useSayOnMount('say.picnicTime');
   const lvl = getLevel('chordPicnic', level);
   const [rounds] = useState(() => makeRounds(lvl, Date.now()));
   const [idx, setIdx] = useState(0);
@@ -62,7 +65,7 @@ export function ChordPicnicScreen({ level }: ModeScreenProps) {
 
   const round = rounds[idx]!;
   const chord = chordOf(round);
-  const copy = COPY[round.kind as keyof typeof COPY] ?? COPY.chord;
+  const copy = copyFor(round.kind in COPY_PREFIX ? (round.kind as keyof typeof COPY_PREFIX) : 'chord');
   const build = round.kind === 'chord';
 
   const later = (fn: () => void, ms: number) => {
@@ -152,14 +155,15 @@ export function ChordPicnicScreen({ level }: ModeScreenProps) {
   const name = chordName(chord, notation);
   const cta = (
     <CtaButton size="sm" variant="green" onClick={next} style={{ animation: CTA_ANIM, flexShrink: 0 }}>
-      Picnic time! Next chord
+      {t('chord.next')}
     </CtaButton>
   );
 
   return (
     <Stage padding={short ? '16px 16px 8px' : undefined} gap={short ? 8 : 12}>
       <ScreenHeader
-        title="Chord picnic"
+        say="say.picnicTime"
+        title={t('mode.chordPicnic')}
         subtitle={copy.sub}
         onBack={() => go({ name: 'map' })}
         right={
@@ -167,7 +171,7 @@ export function ChordPicnicScreen({ level }: ModeScreenProps) {
             icon="speaker"
             tone="green"
             label={build ? name : undefined}
-            ariaLabel={build ? `Hear the ${name} chord` : 'Hear the chord'}
+            ariaLabel={build ? t('chord.hear', { name }) : t('chord.hearAny')}
             onClick={() => hear()}
           />
         }
@@ -181,7 +185,7 @@ export function ChordPicnicScreen({ level }: ModeScreenProps) {
             height={140}
             layout="chord"
             notes={staffNotes}
-            ariaLabel={build || rs.complete ? `${name} chord stacked on the treble staff` : 'Mystery chord'}
+            ariaLabel={build || rs.complete ? t('chord.stacked', { name }) : t('chord.mystery')}
             style={short ? { width: 104 } : undefined}
           />
         </Card>

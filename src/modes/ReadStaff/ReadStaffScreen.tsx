@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { solfegeName, t } from '../../i18n';
 import { audio } from '../../audio';
 import { Kiki } from '../../characters';
 import { keyLabels } from '../../core/levels';
@@ -73,7 +74,11 @@ function ReadStaffGame({ level }: ModeScreenProps) {
   const showToggle = bassUnlocked(progress);
 
   useEffect(() => {
-    if (s.promptKey === 0) audio.voice('say.squawkWhichNote');
+    if (result) audio.voice('say.kikiIsFull');
+  }, [result]);
+
+  useEffect(() => {
+    if (s.promptKey === 0) audio.voice('say.feedKiki');
   }, [s.promptKey]);
 
   useEffect(() => {
@@ -120,12 +125,12 @@ function ReadStaffGame({ level }: ModeScreenProps) {
 
   const bubble =
     last === null
-      ? 'Squawk! Which note is this?'
+      ? t('read.which')
       : last === 'correct'
-        ? 'Crunchy! Yum!'
+        ? t('read.yum')
         : s.missesThisRound >= 2
-          ? 'Psst… look for the glow!'
-          : 'Hmm… count the lines!';
+          ? t('read.glow')
+          : t('read.count');
   const kikiAnim = last === 'correct' ? 'rs-chirp .5s ease both' : last === 'wrong' ? 'rs-tilt .5s ease both' : 'none';
   // Replays chirp/tilt per judged tap without remounting Kiki (pupils keep their .2s glide).
   useEffect(() => {
@@ -136,22 +141,22 @@ function ReadStaffGame({ level }: ModeScreenProps) {
     el.style.animation = kikiAnim;
   }, [s.tick, kikiAnim]);
   const eyes = look(pressed, def.keys.length);
-  const tagName = notation === 'letters' ? n.letter : n.solfege;
+  const tagName = notation === 'letters' ? n.letter : solfegeName(n.id);
 
   return (
     <Stage>
       <JungleTop variant="staff" />
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'relative' }}>
-        <IconButton icon="back" ariaLabel="Back to map" onClick={() => go({ name: 'map' })} />
+        <IconButton icon="back" ariaLabel={t('back.map')} onClick={() => go({ name: 'map' })} />
         {showToggle && (
           <PillToggle
-            ariaLabel="Clef"
+            ariaLabel={t('read.clef')}
             value={clef}
             onChange={pickClef}
             options={[
-              { value: 'treble', label: 'Sol clef' },
-              { value: 'bass', label: 'Fa clef' },
+              { value: 'treble', label: t('clefs.sol') },
+              { value: 'bass', label: t('clefs.fa') },
             ]}
           />
         )}
@@ -185,7 +190,7 @@ function ReadStaffGame({ level }: ModeScreenProps) {
             height={STAFF_H}
             layout="single"
             notes={[{ pitch: target, fill: last === 'correct' ? n.color : undefined, animation: uiAnim.drop }]}
-            ariaLabel={`${clef === 'treble' ? 'Treble' : 'Bass'} clef staff with one note`}
+            ariaLabel={clef === 'treble' ? t('read.trebleAria') : t('read.bassAria')}
           />
           {last === 'correct' && (
             <NoteTag
@@ -206,7 +211,7 @@ function ReadStaffGame({ level }: ModeScreenProps) {
       <div style={{ flex: 1 }} />
 
       <div style={{ textAlign: 'center', fontSize: 14, fontWeight: 800, color: '#3E7A4F' }}>
-        {clef === 'treble' ? 'Keys around middle Do' : 'Keys below middle Do'}
+        {t(clef === 'treble' ? 'read.keysAround' : 'read.keysBelow', { do: solfegeName('C') })}
       </div>
       <Keyboard
         keys={def.keys}
@@ -230,7 +235,7 @@ function KikiIsFull({ stars, onSticker, onAgain }: { stars: number; onSticker: (
   return (
     <div
       role="dialog"
-      aria-label="Kiki is full!"
+      aria-label={t('read.full')}
       style={{
         position: 'absolute',
         inset: 0,
@@ -263,7 +268,7 @@ function KikiIsFull({ stars, onSticker, onAgain }: { stars: number; onSticker: (
         <div className="amb" style={{ animation: 'rs-chirp 1.2s ease-in-out infinite', transformOrigin: '50% 100%' }}>
           <Kiki size={96} state="happy" />
         </div>
-        <div style={{ fontSize: 30, fontWeight: 900 }}>Kiki is full!</div>
+        <div style={{ fontSize: 30, fontWeight: 900 }}>{t('read.full')}</div>
         <div style={{ display: 'flex', gap: 10 }} role="img" aria-label={`${stars} stars`}>
           {Array.from({ length: stars }, (_, j) => (
             <div key={j} style={{ opacity: 0, animation: `rs-stamp .45s cubic-bezier(.3,1.4,.5,1) ${(0.7 + j * 0.26).toFixed(2)}s both` }}>
@@ -272,10 +277,10 @@ function KikiIsFull({ stars, onSticker, onAgain }: { stars: number; onSticker: (
           ))}
         </div>
         <CtaButton size="md" onClick={onSticker} style={{ alignSelf: 'stretch' }}>
-          Open my sticker
+          {t('read.open')}
         </CtaButton>
         <PillButton size="sm" background="#CFE8B8" onClick={onAgain}>
-          Feed Kiki again
+          {t('read.again')}
         </PillButton>
       </div>
     </div>

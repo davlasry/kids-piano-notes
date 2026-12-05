@@ -11,7 +11,7 @@ beforeEach(() => {
 
 test('defaults', () => {
   expect(useGameStore.getState().settings).toEqual({
-    notation: 'solfege', sound: true, music: true, haptics: true, reduceMotion: null, lastClef: 'treble',
+    notation: 'solfege', sound: true, music: true, haptics: true, reduceMotion: null, lastClef: 'treble', lang: 'en',
   });
 });
 

@@ -16,7 +16,7 @@ export default function Characters() {
   const only = params.get('animal');
   const scale = Number(params.get('scale') ?? 1);
   return (
-    <div style={{ position: 'fixed', inset: 0, overflow: 'auto', zIndex: 10, background: '#F4EEDC', padding: 16, fontFamily: "'Nunito', system-ui, sans-serif", color: '#1F3B2A' }}>
+    <div style={{ position: 'fixed', inset: 0, overflow: 'auto', zIndex: 10, background: '#F4EEDC', padding: 16, fontFamily: "'Nunito', 'Rubik', system-ui, sans-serif", color: '#1F3B2A' }}>
       <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap', marginBottom: 12 }}>
         <label>lookX <input type="range" min={-1} max={1} step={0.1} value={lookX} onChange={(e) => setLookX(+e.target.value)} /></label>
         <label>lookY <input type="range" min={-1} max={1} step={0.1} value={lookY} onChange={(e) => setLookY(+e.target.value)} /></label>

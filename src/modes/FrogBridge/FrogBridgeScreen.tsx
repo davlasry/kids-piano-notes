@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSayOnMount } from '../../audio/useSay';
+import { t } from '../../i18n';
 import type { ModeScreenProps } from '../types';
 import {
   Card,
@@ -36,6 +38,7 @@ const NOTE_COLORS = Object.values(NOTES).map((n) => n.color);
 const SONG_GAP_MS = 420;
 
 export function FrogBridgeScreen({ level }: ModeScreenProps) {
+  useSayOnMount('say.hopAcross');
   const def = getLevel('frogBridge', level);
   const song = songById(def.song ?? 'mary').pitches;
   const notation = useGameStore((s) => s.settings.notation);
@@ -148,10 +151,11 @@ export function FrogBridgeScreen({ level }: ModeScreenProps) {
   return (
     <Stage padding={short ? '20px 16px 16px' : undefined} gap={short ? 10 : 12}>
       <ScreenHeader
-        title="Frog bridge"
-        subtitle="Play the notes to hop across"
+        say="say.hopAcross"
+        title={t('mode.frogBridge')}
+        subtitle={t('frog.sub')}
         onBack={() => go({ name: 'map' })}
-        right={<IconButton icon="speaker" ariaLabel="Hear the song" onClick={listen} />}
+        right={<IconButton icon="speaker" ariaLabel={t('frog.hear')} onClick={listen} />}
       />
 
       <Card>
@@ -300,20 +304,20 @@ export function FrogBridgeScreen({ level }: ModeScreenProps) {
               animation: 'fb-pop .45s cubic-bezier(.3,1.6,.5,1) .3s both',
             }}
           >
-            You crossed! Play the song again
+            {t('frog.again')}
           </CtaButton>
           <CtaButton
             size="sm"
             variant="green"
             onClick={finish}
-            ariaLabel="Finish and get my reward"
+            ariaLabel={t('frog.finish')}
             style={{
               flexShrink: 0,
               animation: 'fb-pop .45s cubic-bezier(.3,1.6,.5,1) .9s both',
             }}
           >
             <StarIcon size={28} />
-            Finish
+            {t('frog.done')}
           </CtaButton>
         </>
       )}
