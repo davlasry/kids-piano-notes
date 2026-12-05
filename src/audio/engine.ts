@@ -34,6 +34,10 @@ function inUserGesture(): boolean {
   return ua?.userActivation ? ua.userActivation.isActive : true;
 }
 
+function pageHidden(): boolean {
+  return typeof document !== 'undefined' && document.visibilityState === 'hidden';
+}
+
 class Engine implements AudioApi {
   private g: Graph | null = null;
   private unlocking: Promise<void> | null = null;
@@ -44,6 +48,7 @@ class Engine implements AudioApi {
   private duckHold = 0;
   private voiceSource: AudioBufferSourceNode | null = null;
   private voiceRequest = 0;
+  private lifecycleBound = false;
 
   /**
    * Creating the (suspended) AudioContext costs hundreds of ms on phones. Doing it while idle keeps the
@@ -60,7 +65,7 @@ class Engine implements AudioApi {
   unlock(): Promise<void> {
     try {
       if (this.g) {
-        if (this.g.ctx.state !== 'running') void this.g.ctx.resume().catch(() => {});
+        if (this.g.ctx.state !== 'running' && !pageHidden()) void this.g.ctx.resume().catch(() => {});
         return this.unlocking ?? Promise.resolve();
       }
       // Tone.start() must run synchronously inside the gesture for iOS to allow audio.
@@ -68,6 +73,7 @@ class Engine implements AudioApi {
       const ctx = Tone.getContext().rawContext as unknown as AudioContext;
       if (!ctx || typeof ctx.createGain !== 'function') return Promise.resolve();
       this.g = this.buildGraph(ctx);
+      this.bindLifecycle();
       this.primeIOS(ctx);
       this.g.piano.load();
       void this.g.voices.loadManifest();
@@ -250,6 +256,29 @@ class Engine implements AudioApi {
       voices: new VoiceBank(ctx),
       meter,
     };
+  }
+
+  /**
+   * Browsers keep a running AudioContext audible after the tab/app goes to the background, so the music
+   * loop would play on from the home screen. Suspend on hide (this also freezes the Tone transport) and
+   * resume on return; if the browser refuses a resume outside a gesture, the next tap resumes via ready().
+   */
+  private bindLifecycle(): void {
+    if (this.lifecycleBound || typeof document === 'undefined') return;
+    this.lifecycleBound = true;
+    const sync = () => {
+      const g = this.g;
+      if (!g) return;
+      if (pageHidden()) {
+        this.stopVoice();
+        if (g.ctx.state === 'running') void g.ctx.suspend().catch(() => {});
+      } else if (g.ctx.state !== 'running') {
+        void g.ctx.resume().catch(() => {});
+      }
+    };
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pagehide', sync);
+    window.addEventListener('pageshow', sync);
   }
 
   /** Older iOS only unlocks Web Audio after a buffer actually plays inside the gesture. */
