@@ -26,6 +26,8 @@ interface Graph {
   music: MusicPlayer;
   voices: VoiceBank;
   meter: AnalyserNode;
+  /** Hard mute after the limiter, closed while the app is in the background. */
+  bgMute: GainNode;
 }
 
 function inUserGesture(): boolean {
@@ -229,7 +231,10 @@ class Engine implements AudioApi {
     limiter.ratio.value = 8;
     limiter.attack.value = 0.003;
     limiter.release.value = 0.2;
-    limiter.connect(ctx.destination);
+    const bgMute = ctx.createGain();
+    bgMute.gain.value = pageHidden() ? 0 : 1;
+    bgMute.connect(ctx.destination);
+    limiter.connect(bgMute);
     const master = bus(0, limiter);
     const meter = ctx.createAnalyser();
     meter.fftSize = 2048;
@@ -255,30 +260,54 @@ class Engine implements AudioApi {
       music: new MusicPlayer(ctx, musicBus),
       voices: new VoiceBank(ctx),
       meter,
+      bgMute,
     };
   }
 
   /**
-   * Browsers keep a running AudioContext audible after the tab/app goes to the background, so the music
-   * loop would play on from the home screen. Suspend on hide (this also freezes the Tone transport) and
-   * resume on return; if the browser refuses a resume outside a gesture, the next tap resumes via ready().
+   * Browsers (iOS PWAs especially) keep a running AudioContext audible after the app goes to the background,
+   * so the music loop would play on from the home screen. On hide: hard-mute the output, pause the music
+   * transport, drop any voice line and suspend the context; each step alone is not reliable on every
+   * browser. On return: resume and unmute; if the browser refuses a resume outside a gesture, the next tap
+   * resumes via ready().
    */
   private bindLifecycle(): void {
     if (this.lifecycleBound || typeof document === 'undefined') return;
     this.lifecycleBound = true;
+    let wasHidden = false;
     const sync = () => {
       const g = this.g;
       if (!g) return;
-      if (pageHidden()) {
-        this.stopVoice();
-        if (g.ctx.state === 'running') void g.ctx.suspend().catch(() => {});
-      } else if (g.ctx.state !== 'running') {
-        void g.ctx.resume().catch(() => {});
+      const hidden = pageHidden();
+      if (hidden === wasHidden) return;
+      wasHidden = hidden;
+      try {
+        const t = g.ctx.currentTime;
+        const mute = g.bgMute.gain;
+        const transport = Tone.getContext().transport;
+        if (hidden) {
+          mute.cancelScheduledValues(t);
+          mute.setValueAtTime(0, t);
+          mute.value = 0;
+          this.stopVoice();
+          if (transport.state === 'started') transport.pause();
+          if (g.ctx.state !== 'closed') void g.ctx.suspend().catch(() => {});
+        } else {
+          if (g.ctx.state !== 'running') void g.ctx.resume().catch(() => {});
+          if (g.music.isPlaying() && transport.state === 'paused') transport.start();
+          mute.cancelScheduledValues(t);
+          mute.setValueAtTime(0, t);
+          mute.linearRampToValueAtTime(1, t + 0.15);
+        }
+      } catch {
+        // never throw from a lifecycle event
       }
     };
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('pagehide', sync);
     window.addEventListener('pageshow', sync);
+    document.addEventListener('freeze', sync);
+    document.addEventListener('resume', sync);
   }
 
   /** Older iOS only unlocks Web Audio after a buffer actually plays inside the gesture. */
